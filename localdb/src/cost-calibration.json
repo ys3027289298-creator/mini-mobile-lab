@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 2,
+  "formula": "T_ms = deviceScale * (fixedMs + N * (a + b*W_bytes + c*I))",
+  "margin": 0.2,
+  "foregroundBudgetMs": 1000,
+  "contract": {
+    "metric": "|measured-predicted|/predicted <= margin",
+    "margin": 0.2,
+    "materialMs": 15.0,
+    "noiseAbsMs": 3.0,
+    "tmpBase": "/dev/shm"
+  },
+  "referenceDevice": {
+    "id": "wsl-ubuntu24.04-x86_64-ryzen9700x",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "sqlite": "3.45.1"
+  },
+  "pragmas": {
+    "journal_mode": "WAL",
+    "synchronous": "NORMAL",
+    "temp_store": "MEMORY"
+  },
+  "note": "系数在参考机上最小二乘拟合；真机用 probe 负载测一次得 deviceScale = probeMeasuredMs / probeReferenceMs，所有估计乘该 scale。",
+  "probe": {
+    "scenario": "create_index",
+    "N": 4000,
+    "W": 559.7,
+    "I": 1,
+    "note": "真机上跑同负载（4000 行、约 560B 宽表、建 1 个索引）测墙钟 ms，deviceScale = measured / referenceMs",
+    "referenceMs": 2.01,
+    "measuredOnReferenceMs": 1.22
+  },
+  "kinds": {
+    "instant_add": {
+      "fixedMs": 0.1739,
+      "a": 0.0,
+      "b": 0.0,
+      "c": 0.0
+    },
+    "create_index": {
+      "fixedMs": 0.0,
+      "a": 0.0,
+      "b": 5.55607e-07,
+      "c": 0.00019161
+    },
+    "backfill": {
+      "fixedMs": 0.0,
+      "a": 4.927e-05,
+      "b": 1.747091e-06,
+      "c": 0.0
+    },
+    "rebuild": {
+      "fixedMs": 0.0,
+      "a": 0.0,
+      "b": 5.351635e-06,
+      "c": 0.00026946
+    }
+  }
+}
