@@ -1,0 +1,339 @@
+{
+  "generatedAt": "2026-12-01T18:54:14.900Z",
+  "policy": {
+    "vendorHardCapPerSec": 500,
+    "rateTiers": {
+      "normal": 450,
+      "degrade": 250,
+      "open": 0,
+      "halfOpenProbe": 50
+    },
+    "limiter": {
+      "burstToRate": 1,
+      "mildRlRatio": 0.01,
+      "severeFailRatio": 0.2,
+      "consecutiveFailures": 50,
+      "mildWindowMs": 10000,
+      "severeWindowMs": 30000,
+      "openMs": 30000,
+      "healthyMs": 30000,
+      "rampStepPerWindow": 50
+    },
+    "retry": {
+      "baseMs": 1000,
+      "maxDelayMs": 60000,
+      "maxAttempts": 8,
+      "jitter": "full"
+    },
+    "backlog": {
+      "highWater": 1000000,
+      "lowWater": 100000
+    }
+  },
+  "ttlByType": {
+    "marketing": 7200000,
+    "transactional": 43200000,
+    "security": 1800000,
+    "chat": 3600000,
+    "system": 21600000
+  },
+  "capacityMath": {
+    "vendorHardCapPerSec": 500,
+    "safeRatePerSec": 450,
+    "ttlMarketingSec": 7200,
+    "maxUsefulAtHardCap": 3600000,
+    "maxUsefulAtSafeRate": 3240000,
+    "channelsNeededFor5MAtSafeRate": 2,
+    "oldConfigNaiveMinutes": 83,
+    "vendorBoundMinutes": 167
+  },
+  "scenarios": {
+    "fixed": {
+      "scenario": "fixed",
+      "n": 5000000,
+      "seed": 20261202,
+      "transientP": 0.005,
+      "ttlSec": 7200,
+      "finishSec": 7200,
+      "finishHours": 2,
+      "delivered": 3223381,
+      "expiredDropped": 1776619,
+      "deadLettered": 0,
+      "conservationOk": true,
+      "attemptsTotal": 3240000,
+      "retryAttempts": 16619,
+      "vendorRejects": 0,
+      "transientFailures": 16619,
+      "maxRetryWaitSec": 1,
+      "peakUndelivered": 5000000,
+      "usefulReachRatio": 0.6447,
+      "finalTier": "normal",
+      "tierTransitions": []
+    },
+    "degraded": {
+      "scenario": "fixed_with_vendor_degradation(500->120 for 10min)",
+      "n": 5000000,
+      "seed": 7,
+      "transientP": 0,
+      "ttlSec": 7200,
+      "finishSec": 7200,
+      "finishHours": 2,
+      "delivered": 2961840,
+      "expiredDropped": 2038160,
+      "deadLettered": 0,
+      "conservationOk": true,
+      "attemptsTotal": 2968800,
+      "retryAttempts": 6960,
+      "vendorRejects": 6960,
+      "transientFailures": 0,
+      "maxRetryWaitSec": 1,
+      "peakUndelivered": 5000000,
+      "usefulReachRatio": 0.5924,
+      "finalTier": "normal",
+      "tierTransitions": [
+        {
+          "sec": 600,
+          "from": "normal",
+          "to": "degrade",
+          "ratePerSec": 250
+        },
+        {
+          "sec": 615,
+          "from": "degrade",
+          "to": "open",
+          "ratePerSec": 0
+        },
+        {
+          "sec": 645,
+          "from": "open",
+          "to": "half_open",
+          "ratePerSec": 50
+        },
+        {
+          "sec": 675,
+          "from": "half_open",
+          "to": "degrade",
+          "ratePerSec": 250
+        },
+        {
+          "sec": 679,
+          "from": "degrade",
+          "to": "open",
+          "ratePerSec": 0
+        },
+        {
+          "sec": 709,
+          "from": "open",
+          "to": "half_open",
+          "ratePerSec": 50
+        },
+        {
+          "sec": 739,
+          "from": "half_open",
+          "to": "degrade",
+          "ratePerSec": 250
+        },
+        {
+          "sec": 743,
+          "from": "degrade",
+          "to": "open",
+          "ratePerSec": 0
+        },
+        {
+          "sec": 773,
+          "from": "open",
+          "to": "half_open",
+          "ratePerSec": 50
+        },
+        {
+          "sec": 803,
+          "from": "half_open",
+          "to": "degrade",
+          "ratePerSec": 250
+        },
+        {
+          "sec": 807,
+          "from": "degrade",
+          "to": "open",
+          "ratePerSec": 0
+        },
+        {
+          "sec": 837,
+          "from": "open",
+          "to": "half_open",
+          "ratePerSec": 50
+        },
+        {
+          "sec": 867,
+          "from": "half_open",
+          "to": "degrade",
+          "ratePerSec": 250
+        },
+        {
+          "sec": 871,
+          "from": "degrade",
+          "to": "open",
+          "ratePerSec": 0
+        },
+        {
+          "sec": 901,
+          "from": "open",
+          "to": "half_open",
+          "ratePerSec": 50
+        },
+        {
+          "sec": 931,
+          "from": "half_open",
+          "to": "degrade",
+          "ratePerSec": 250
+        },
+        {
+          "sec": 935,
+          "from": "degrade",
+          "to": "open",
+          "ratePerSec": 0
+        },
+        {
+          "sec": 965,
+          "from": "open",
+          "to": "half_open",
+          "ratePerSec": 50
+        },
+        {
+          "sec": 995,
+          "from": "half_open",
+          "to": "degrade",
+          "ratePerSec": 250
+        },
+        {
+          "sec": 999,
+          "from": "degrade",
+          "to": "open",
+          "ratePerSec": 0
+        },
+        {
+          "sec": 1029,
+          "from": "open",
+          "to": "half_open",
+          "ratePerSec": 50
+        },
+        {
+          "sec": 1059,
+          "from": "half_open",
+          "to": "degrade",
+          "ratePerSec": 250
+        },
+        {
+          "sec": 1063,
+          "from": "degrade",
+          "to": "open",
+          "ratePerSec": 0
+        },
+        {
+          "sec": 1093,
+          "from": "open",
+          "to": "half_open",
+          "ratePerSec": 50
+        },
+        {
+          "sec": 1123,
+          "from": "half_open",
+          "to": "degrade",
+          "ratePerSec": 250
+        },
+        {
+          "sec": 1127,
+          "from": "degrade",
+          "to": "open",
+          "ratePerSec": 0
+        },
+        {
+          "sec": 1157,
+          "from": "open",
+          "to": "half_open",
+          "ratePerSec": 50
+        },
+        {
+          "sec": 1187,
+          "from": "half_open",
+          "to": "degrade",
+          "ratePerSec": 250
+        },
+        {
+          "sec": 1191,
+          "from": "degrade",
+          "to": "open",
+          "ratePerSec": 0
+        },
+        {
+          "sec": 1221,
+          "from": "open",
+          "to": "half_open",
+          "ratePerSec": 50
+        },
+        {
+          "sec": 1251,
+          "from": "half_open",
+          "to": "degrade",
+          "ratePerSec": 250
+        },
+        {
+          "sec": 1281,
+          "from": "degrade",
+          "to": "normal",
+          "ratePerSec": 450
+        }
+      ]
+    },
+    "legacy": {
+      "scenario": "legacy_head_requeue_no_ttl",
+      "n": 5000000,
+      "configRate": 1000,
+      "vendorCap": 500,
+      "finishSec": 10000,
+      "finishHours": 2.78,
+      "delivered": 5000000,
+      "vendorRejects": 4999500,
+      "attemptsTotal": 9999500,
+      "retryAmplification": 2,
+      "samples": [
+        {
+          "sec": 0,
+          "offered": 1000,
+          "accepted": 500,
+          "rejected": 500,
+          "depth": 4999500
+        },
+        {
+          "sec": 1,
+          "offered": 1000,
+          "accepted": 500,
+          "rejected": 500,
+          "depth": 4999000
+        },
+        {
+          "sec": 2,
+          "offered": 1000,
+          "accepted": 500,
+          "rejected": 500,
+          "depth": 4998500
+        },
+        {
+          "sec": 3600,
+          "offered": 1000,
+          "accepted": 500,
+          "rejected": 500,
+          "depth": 3199500
+        },
+        {
+          "sec": 7200,
+          "offered": 1000,
+          "accepted": 500,
+          "rejected": 500,
+          "depth": 1399500
+        }
+      ],
+      "modelNote": "理想化会计模型：厂商每个秒窗口按 500/s 全量接收，未建模 429 处罚冷却、连接停顿与多 worker 抖动；这些正反馈放大因素正是真实事故中 20:00 到次日早晨才消化的原因。"
+    }
+  }
+}
