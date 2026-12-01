@@ -1,0 +1,1474 @@
+{
+  "schemaVersion": 1,
+  "method": "ratio-crossing-of-horizontal-and-vertical-misjudgment-curves + jitter-noise-floor-at-1/N",
+  "seed": 20261202,
+  "validationSeed": 2667729131,
+  "tolerance": 0.2,
+  "constants": {
+    "ratioThreshold": 0.904,
+    "minDisplacement": 19,
+    "itemHeight": 56
+  },
+  "crossing": {
+    "ratio": 0.904,
+    "errorRate": 0.024428571428571428,
+    "horizontalError": 0.024428571428571428,
+    "verticalError": 0.024428571428571428,
+    "index": 40,
+    "interpolated": true,
+    "gridMin": 0.5,
+    "gridMax": 2.5,
+    "gridStep": 0.01
+  },
+  "sampleBound": {
+    "gestureSamples": 6000,
+    "bound": 0.00016666666666666666,
+    "targetBound": 0.01,
+    "sufficient": true
+  },
+  "minDisplacementCalibration": {
+    "minDistance": 19,
+    "quantile": 18.867962264113206,
+    "sampleCount": 3000,
+    "bound": 0.0003333333333333333,
+    "achievedFalseTriggerRate": 0.0003333333333333333
+  },
+  "heightStrata": [
+    {
+      "itemHeight": 48,
+      "sampleCount": 2000,
+      "crossingRatio": 0.93,
+      "crossingErrorRate": 0.021
+    },
+    {
+      "itemHeight": 96,
+      "sampleCount": 2000,
+      "crossingRatio": 0.877,
+      "crossingErrorRate": 0.027666666666666666
+    },
+    {
+      "itemHeight": 240,
+      "sampleCount": 2000,
+      "crossingRatio": 0.93,
+      "crossingErrorRate": 0.022
+    }
+  ],
+  "stratumCrossingSpread": 0.05300000000000005,
+  "validation": {
+    "horizontalSamples": 3000,
+    "verticalSamples": 3000,
+    "jitterSamples": 3000,
+    "horizontalMisjudgmentRate": 0.028333333333333332,
+    "verticalMisjudgmentRate": 0.017333333333333333,
+    "jitterFalseTriggerRate": 0
+  },
+  "curve": [
+    {
+      "ratio": 0.5,
+      "horizontalMisjudgment": 0.002,
+      "verticalMisjudgment": 0.14633333333333334,
+      "horizontalWrongCount": 6,
+      "verticalWrongCount": 439
+    },
+    {
+      "ratio": 0.51,
+      "horizontalMisjudgment": 0.0023333333333333335,
+      "verticalMisjudgment": 0.139,
+      "horizontalWrongCount": 7,
+      "verticalWrongCount": 417
+    },
+    {
+      "ratio": 0.52,
+      "horizontalMisjudgment": 0.0023333333333333335,
+      "verticalMisjudgment": 0.13166666666666665,
+      "horizontalWrongCount": 7,
+      "verticalWrongCount": 395
+    },
+    {
+      "ratio": 0.53,
+      "horizontalMisjudgment": 0.0023333333333333335,
+      "verticalMisjudgment": 0.12766666666666668,
+      "horizontalWrongCount": 7,
+      "verticalWrongCount": 383
+    },
+    {
+      "ratio": 0.54,
+      "horizontalMisjudgment": 0.0026666666666666666,
+      "verticalMisjudgment": 0.12233333333333334,
+      "horizontalWrongCount": 8,
+      "verticalWrongCount": 367
+    },
+    {
+      "ratio": 0.55,
+      "horizontalMisjudgment": 0.0026666666666666666,
+      "verticalMisjudgment": 0.11666666666666667,
+      "horizontalWrongCount": 8,
+      "verticalWrongCount": 350
+    },
+    {
+      "ratio": 0.56,
+      "horizontalMisjudgment": 0.003,
+      "verticalMisjudgment": 0.11066666666666666,
+      "horizontalWrongCount": 9,
+      "verticalWrongCount": 332
+    },
+    {
+      "ratio": 0.57,
+      "horizontalMisjudgment": 0.003,
+      "verticalMisjudgment": 0.10566666666666667,
+      "horizontalWrongCount": 9,
+      "verticalWrongCount": 317
+    },
+    {
+      "ratio": 0.58,
+      "horizontalMisjudgment": 0.0036666666666666666,
+      "verticalMisjudgment": 0.09966666666666667,
+      "horizontalWrongCount": 11,
+      "verticalWrongCount": 299
+    },
+    {
+      "ratio": 0.59,
+      "horizontalMisjudgment": 0.0036666666666666666,
+      "verticalMisjudgment": 0.09466666666666666,
+      "horizontalWrongCount": 11,
+      "verticalWrongCount": 284
+    },
+    {
+      "ratio": 0.6,
+      "horizontalMisjudgment": 0.004,
+      "verticalMisjudgment": 0.09033333333333333,
+      "horizontalWrongCount": 12,
+      "verticalWrongCount": 271
+    },
+    {
+      "ratio": 0.61,
+      "horizontalMisjudgment": 0.004333333333333333,
+      "verticalMisjudgment": 0.08533333333333333,
+      "horizontalWrongCount": 13,
+      "verticalWrongCount": 256
+    },
+    {
+      "ratio": 0.62,
+      "horizontalMisjudgment": 0.004333333333333333,
+      "verticalMisjudgment": 0.07933333333333334,
+      "horizontalWrongCount": 13,
+      "verticalWrongCount": 238
+    },
+    {
+      "ratio": 0.63,
+      "horizontalMisjudgment": 0.005333333333333333,
+      "verticalMisjudgment": 0.07666666666666666,
+      "horizontalWrongCount": 16,
+      "verticalWrongCount": 230
+    },
+    {
+      "ratio": 0.64,
+      "horizontalMisjudgment": 0.005666666666666667,
+      "verticalMisjudgment": 0.07333333333333333,
+      "horizontalWrongCount": 17,
+      "verticalWrongCount": 220
+    },
+    {
+      "ratio": 0.65,
+      "horizontalMisjudgment": 0.006333333333333333,
+      "verticalMisjudgment": 0.07166666666666667,
+      "horizontalWrongCount": 19,
+      "verticalWrongCount": 215
+    },
+    {
+      "ratio": 0.66,
+      "horizontalMisjudgment": 0.007333333333333333,
+      "verticalMisjudgment": 0.07,
+      "horizontalWrongCount": 22,
+      "verticalWrongCount": 210
+    },
+    {
+      "ratio": 0.67,
+      "horizontalMisjudgment": 0.007333333333333333,
+      "verticalMisjudgment": 0.06566666666666666,
+      "horizontalWrongCount": 22,
+      "verticalWrongCount": 197
+    },
+    {
+      "ratio": 0.68,
+      "horizontalMisjudgment": 0.008,
+      "verticalMisjudgment": 0.06133333333333333,
+      "horizontalWrongCount": 24,
+      "verticalWrongCount": 184
+    },
+    {
+      "ratio": 0.69,
+      "horizontalMisjudgment": 0.008666666666666666,
+      "verticalMisjudgment": 0.058666666666666666,
+      "horizontalWrongCount": 26,
+      "verticalWrongCount": 176
+    },
+    {
+      "ratio": 0.7,
+      "horizontalMisjudgment": 0.008666666666666666,
+      "verticalMisjudgment": 0.05433333333333333,
+      "horizontalWrongCount": 26,
+      "verticalWrongCount": 163
+    },
+    {
+      "ratio": 0.71,
+      "horizontalMisjudgment": 0.009,
+      "verticalMisjudgment": 0.052,
+      "horizontalWrongCount": 27,
+      "verticalWrongCount": 156
+    },
+    {
+      "ratio": 0.72,
+      "horizontalMisjudgment": 0.009333333333333334,
+      "verticalMisjudgment": 0.049666666666666665,
+      "horizontalWrongCount": 28,
+      "verticalWrongCount": 149
+    },
+    {
+      "ratio": 0.73,
+      "horizontalMisjudgment": 0.011,
+      "verticalMisjudgment": 0.04633333333333333,
+      "horizontalWrongCount": 33,
+      "verticalWrongCount": 139
+    },
+    {
+      "ratio": 0.74,
+      "horizontalMisjudgment": 0.011,
+      "verticalMisjudgment": 0.044333333333333336,
+      "horizontalWrongCount": 33,
+      "verticalWrongCount": 133
+    },
+    {
+      "ratio": 0.75,
+      "horizontalMisjudgment": 0.011,
+      "verticalMisjudgment": 0.042666666666666665,
+      "horizontalWrongCount": 33,
+      "verticalWrongCount": 128
+    },
+    {
+      "ratio": 0.76,
+      "horizontalMisjudgment": 0.012,
+      "verticalMisjudgment": 0.04,
+      "horizontalWrongCount": 36,
+      "verticalWrongCount": 120
+    },
+    {
+      "ratio": 0.77,
+      "horizontalMisjudgment": 0.012333333333333333,
+      "verticalMisjudgment": 0.038,
+      "horizontalWrongCount": 37,
+      "verticalWrongCount": 114
+    },
+    {
+      "ratio": 0.78,
+      "horizontalMisjudgment": 0.013,
+      "verticalMisjudgment": 0.03766666666666667,
+      "horizontalWrongCount": 39,
+      "verticalWrongCount": 113
+    },
+    {
+      "ratio": 0.79,
+      "horizontalMisjudgment": 0.014,
+      "verticalMisjudgment": 0.037333333333333336,
+      "horizontalWrongCount": 42,
+      "verticalWrongCount": 112
+    },
+    {
+      "ratio": 0.8,
+      "horizontalMisjudgment": 0.014,
+      "verticalMisjudgment": 0.036333333333333336,
+      "horizontalWrongCount": 42,
+      "verticalWrongCount": 109
+    },
+    {
+      "ratio": 0.81,
+      "horizontalMisjudgment": 0.015333333333333332,
+      "verticalMisjudgment": 0.034333333333333334,
+      "horizontalWrongCount": 46,
+      "verticalWrongCount": 103
+    },
+    {
+      "ratio": 0.82,
+      "horizontalMisjudgment": 0.015333333333333332,
+      "verticalMisjudgment": 0.033,
+      "horizontalWrongCount": 46,
+      "verticalWrongCount": 99
+    },
+    {
+      "ratio": 0.83,
+      "horizontalMisjudgment": 0.016,
+      "verticalMisjudgment": 0.03166666666666667,
+      "horizontalWrongCount": 48,
+      "verticalWrongCount": 95
+    },
+    {
+      "ratio": 0.84,
+      "horizontalMisjudgment": 0.016666666666666666,
+      "verticalMisjudgment": 0.03,
+      "horizontalWrongCount": 50,
+      "verticalWrongCount": 90
+    },
+    {
+      "ratio": 0.85,
+      "horizontalMisjudgment": 0.017333333333333333,
+      "verticalMisjudgment": 0.029333333333333333,
+      "horizontalWrongCount": 52,
+      "verticalWrongCount": 88
+    },
+    {
+      "ratio": 0.86,
+      "horizontalMisjudgment": 0.018666666666666668,
+      "verticalMisjudgment": 0.029,
+      "horizontalWrongCount": 56,
+      "verticalWrongCount": 87
+    },
+    {
+      "ratio": 0.87,
+      "horizontalMisjudgment": 0.019666666666666666,
+      "verticalMisjudgment": 0.028,
+      "horizontalWrongCount": 59,
+      "verticalWrongCount": 84
+    },
+    {
+      "ratio": 0.88,
+      "horizontalMisjudgment": 0.021,
+      "verticalMisjudgment": 0.02666666666666667,
+      "horizontalWrongCount": 63,
+      "verticalWrongCount": 80
+    },
+    {
+      "ratio": 0.89,
+      "horizontalMisjudgment": 0.02266666666666667,
+      "verticalMisjudgment": 0.025666666666666667,
+      "horizontalWrongCount": 68,
+      "verticalWrongCount": 77
+    },
+    {
+      "ratio": 0.9,
+      "horizontalMisjudgment": 0.024,
+      "verticalMisjudgment": 0.025,
+      "horizontalWrongCount": 72,
+      "verticalWrongCount": 75
+    },
+    {
+      "ratio": 0.91,
+      "horizontalMisjudgment": 0.025,
+      "verticalMisjudgment": 0.023666666666666666,
+      "horizontalWrongCount": 75,
+      "verticalWrongCount": 71
+    },
+    {
+      "ratio": 0.92,
+      "horizontalMisjudgment": 0.025666666666666667,
+      "verticalMisjudgment": 0.023333333333333334,
+      "horizontalWrongCount": 77,
+      "verticalWrongCount": 70
+    },
+    {
+      "ratio": 0.93,
+      "horizontalMisjudgment": 0.026333333333333334,
+      "verticalMisjudgment": 0.021666666666666667,
+      "horizontalWrongCount": 79,
+      "verticalWrongCount": 65
+    },
+    {
+      "ratio": 0.94,
+      "horizontalMisjudgment": 0.027666666666666666,
+      "verticalMisjudgment": 0.021,
+      "horizontalWrongCount": 83,
+      "verticalWrongCount": 63
+    },
+    {
+      "ratio": 0.95,
+      "horizontalMisjudgment": 0.028666666666666667,
+      "verticalMisjudgment": 0.02,
+      "horizontalWrongCount": 86,
+      "verticalWrongCount": 60
+    },
+    {
+      "ratio": 0.96,
+      "horizontalMisjudgment": 0.030666666666666665,
+      "verticalMisjudgment": 0.019666666666666666,
+      "horizontalWrongCount": 92,
+      "verticalWrongCount": 59
+    },
+    {
+      "ratio": 0.97,
+      "horizontalMisjudgment": 0.03166666666666667,
+      "verticalMisjudgment": 0.018,
+      "horizontalWrongCount": 95,
+      "verticalWrongCount": 54
+    },
+    {
+      "ratio": 0.98,
+      "horizontalMisjudgment": 0.033666666666666664,
+      "verticalMisjudgment": 0.017,
+      "horizontalWrongCount": 101,
+      "verticalWrongCount": 51
+    },
+    {
+      "ratio": 0.99,
+      "horizontalMisjudgment": 0.035,
+      "verticalMisjudgment": 0.01633333333333333,
+      "horizontalWrongCount": 105,
+      "verticalWrongCount": 49
+    },
+    {
+      "ratio": 1,
+      "horizontalMisjudgment": 0.035,
+      "verticalMisjudgment": 0.01633333333333333,
+      "horizontalWrongCount": 105,
+      "verticalWrongCount": 49
+    },
+    {
+      "ratio": 1.01,
+      "horizontalMisjudgment": 0.037,
+      "verticalMisjudgment": 0.015333333333333332,
+      "horizontalWrongCount": 111,
+      "verticalWrongCount": 46
+    },
+    {
+      "ratio": 1.02,
+      "horizontalMisjudgment": 0.038,
+      "verticalMisjudgment": 0.015,
+      "horizontalWrongCount": 114,
+      "verticalWrongCount": 45
+    },
+    {
+      "ratio": 1.03,
+      "horizontalMisjudgment": 0.03833333333333333,
+      "verticalMisjudgment": 0.014,
+      "horizontalWrongCount": 115,
+      "verticalWrongCount": 42
+    },
+    {
+      "ratio": 1.04,
+      "horizontalMisjudgment": 0.03966666666666667,
+      "verticalMisjudgment": 0.013,
+      "horizontalWrongCount": 119,
+      "verticalWrongCount": 39
+    },
+    {
+      "ratio": 1.05,
+      "horizontalMisjudgment": 0.04133333333333333,
+      "verticalMisjudgment": 0.012666666666666666,
+      "horizontalWrongCount": 124,
+      "verticalWrongCount": 38
+    },
+    {
+      "ratio": 1.06,
+      "horizontalMisjudgment": 0.041666666666666664,
+      "verticalMisjudgment": 0.012,
+      "horizontalWrongCount": 125,
+      "verticalWrongCount": 36
+    },
+    {
+      "ratio": 1.07,
+      "horizontalMisjudgment": 0.04466666666666667,
+      "verticalMisjudgment": 0.011666666666666667,
+      "horizontalWrongCount": 134,
+      "verticalWrongCount": 35
+    },
+    {
+      "ratio": 1.08,
+      "horizontalMisjudgment": 0.04633333333333333,
+      "verticalMisjudgment": 0.011333333333333334,
+      "horizontalWrongCount": 139,
+      "verticalWrongCount": 34
+    },
+    {
+      "ratio": 1.09,
+      "horizontalMisjudgment": 0.04833333333333333,
+      "verticalMisjudgment": 0.010333333333333333,
+      "horizontalWrongCount": 145,
+      "verticalWrongCount": 31
+    },
+    {
+      "ratio": 1.1,
+      "horizontalMisjudgment": 0.048666666666666664,
+      "verticalMisjudgment": 0.01,
+      "horizontalWrongCount": 146,
+      "verticalWrongCount": 30
+    },
+    {
+      "ratio": 1.11,
+      "horizontalMisjudgment": 0.051333333333333335,
+      "verticalMisjudgment": 0.01,
+      "horizontalWrongCount": 154,
+      "verticalWrongCount": 30
+    },
+    {
+      "ratio": 1.12,
+      "horizontalMisjudgment": 0.053,
+      "verticalMisjudgment": 0.01,
+      "horizontalWrongCount": 159,
+      "verticalWrongCount": 30
+    },
+    {
+      "ratio": 1.13,
+      "horizontalMisjudgment": 0.05366666666666667,
+      "verticalMisjudgment": 0.009,
+      "horizontalWrongCount": 161,
+      "verticalWrongCount": 27
+    },
+    {
+      "ratio": 1.14,
+      "horizontalMisjudgment": 0.05466666666666667,
+      "verticalMisjudgment": 0.008666666666666666,
+      "horizontalWrongCount": 164,
+      "verticalWrongCount": 26
+    },
+    {
+      "ratio": 1.15,
+      "horizontalMisjudgment": 0.05633333333333333,
+      "verticalMisjudgment": 0.008333333333333333,
+      "horizontalWrongCount": 169,
+      "verticalWrongCount": 25
+    },
+    {
+      "ratio": 1.16,
+      "horizontalMisjudgment": 0.058,
+      "verticalMisjudgment": 0.008,
+      "horizontalWrongCount": 174,
+      "verticalWrongCount": 24
+    },
+    {
+      "ratio": 1.17,
+      "horizontalMisjudgment": 0.058666666666666666,
+      "verticalMisjudgment": 0.007666666666666666,
+      "horizontalWrongCount": 176,
+      "verticalWrongCount": 23
+    },
+    {
+      "ratio": 1.18,
+      "horizontalMisjudgment": 0.06,
+      "verticalMisjudgment": 0.007666666666666666,
+      "horizontalWrongCount": 180,
+      "verticalWrongCount": 23
+    },
+    {
+      "ratio": 1.19,
+      "horizontalMisjudgment": 0.061,
+      "verticalMisjudgment": 0.007666666666666666,
+      "horizontalWrongCount": 183,
+      "verticalWrongCount": 23
+    },
+    {
+      "ratio": 1.2,
+      "horizontalMisjudgment": 0.06233333333333333,
+      "verticalMisjudgment": 0.007333333333333333,
+      "horizontalWrongCount": 187,
+      "verticalWrongCount": 22
+    },
+    {
+      "ratio": 1.21,
+      "horizontalMisjudgment": 0.06433333333333334,
+      "verticalMisjudgment": 0.006666666666666667,
+      "horizontalWrongCount": 193,
+      "verticalWrongCount": 20
+    },
+    {
+      "ratio": 1.22,
+      "horizontalMisjudgment": 0.06566666666666666,
+      "verticalMisjudgment": 0.006666666666666667,
+      "horizontalWrongCount": 197,
+      "verticalWrongCount": 20
+    },
+    {
+      "ratio": 1.23,
+      "horizontalMisjudgment": 0.067,
+      "verticalMisjudgment": 0.006333333333333333,
+      "horizontalWrongCount": 201,
+      "verticalWrongCount": 19
+    },
+    {
+      "ratio": 1.24,
+      "horizontalMisjudgment": 0.06833333333333333,
+      "verticalMisjudgment": 0.006333333333333333,
+      "horizontalWrongCount": 205,
+      "verticalWrongCount": 19
+    },
+    {
+      "ratio": 1.25,
+      "horizontalMisjudgment": 0.07033333333333333,
+      "verticalMisjudgment": 0.006333333333333333,
+      "horizontalWrongCount": 211,
+      "verticalWrongCount": 19
+    },
+    {
+      "ratio": 1.26,
+      "horizontalMisjudgment": 0.07233333333333333,
+      "verticalMisjudgment": 0.006333333333333333,
+      "horizontalWrongCount": 217,
+      "verticalWrongCount": 19
+    },
+    {
+      "ratio": 1.27,
+      "horizontalMisjudgment": 0.07466666666666667,
+      "verticalMisjudgment": 0.006333333333333333,
+      "horizontalWrongCount": 224,
+      "verticalWrongCount": 19
+    },
+    {
+      "ratio": 1.28,
+      "horizontalMisjudgment": 0.07666666666666666,
+      "verticalMisjudgment": 0.006333333333333333,
+      "horizontalWrongCount": 230,
+      "verticalWrongCount": 19
+    },
+    {
+      "ratio": 1.29,
+      "horizontalMisjudgment": 0.07933333333333334,
+      "verticalMisjudgment": 0.006333333333333333,
+      "horizontalWrongCount": 238,
+      "verticalWrongCount": 19
+    },
+    {
+      "ratio": 1.3,
+      "horizontalMisjudgment": 0.08133333333333333,
+      "verticalMisjudgment": 0.006333333333333333,
+      "horizontalWrongCount": 244,
+      "verticalWrongCount": 19
+    },
+    {
+      "ratio": 1.31,
+      "horizontalMisjudgment": 0.08333333333333333,
+      "verticalMisjudgment": 0.006333333333333333,
+      "horizontalWrongCount": 250,
+      "verticalWrongCount": 19
+    },
+    {
+      "ratio": 1.32,
+      "horizontalMisjudgment": 0.08466666666666667,
+      "verticalMisjudgment": 0.005666666666666667,
+      "horizontalWrongCount": 254,
+      "verticalWrongCount": 17
+    },
+    {
+      "ratio": 1.33,
+      "horizontalMisjudgment": 0.08733333333333333,
+      "verticalMisjudgment": 0.005666666666666667,
+      "horizontalWrongCount": 262,
+      "verticalWrongCount": 17
+    },
+    {
+      "ratio": 1.34,
+      "horizontalMisjudgment": 0.09033333333333333,
+      "verticalMisjudgment": 0.005666666666666667,
+      "horizontalWrongCount": 271,
+      "verticalWrongCount": 17
+    },
+    {
+      "ratio": 1.35,
+      "horizontalMisjudgment": 0.09166666666666666,
+      "verticalMisjudgment": 0.005666666666666667,
+      "horizontalWrongCount": 275,
+      "verticalWrongCount": 17
+    },
+    {
+      "ratio": 1.36,
+      "horizontalMisjudgment": 0.095,
+      "verticalMisjudgment": 0.005666666666666667,
+      "horizontalWrongCount": 285,
+      "verticalWrongCount": 17
+    },
+    {
+      "ratio": 1.37,
+      "horizontalMisjudgment": 0.09633333333333334,
+      "verticalMisjudgment": 0.005666666666666667,
+      "horizontalWrongCount": 289,
+      "verticalWrongCount": 17
+    },
+    {
+      "ratio": 1.38,
+      "horizontalMisjudgment": 0.09733333333333333,
+      "verticalMisjudgment": 0.005,
+      "horizontalWrongCount": 292,
+      "verticalWrongCount": 15
+    },
+    {
+      "ratio": 1.39,
+      "horizontalMisjudgment": 0.09833333333333333,
+      "verticalMisjudgment": 0.004333333333333333,
+      "horizontalWrongCount": 295,
+      "verticalWrongCount": 13
+    },
+    {
+      "ratio": 1.4,
+      "horizontalMisjudgment": 0.09966666666666667,
+      "verticalMisjudgment": 0.004333333333333333,
+      "horizontalWrongCount": 299,
+      "verticalWrongCount": 13
+    },
+    {
+      "ratio": 1.41,
+      "horizontalMisjudgment": 0.10266666666666667,
+      "verticalMisjudgment": 0.004333333333333333,
+      "horizontalWrongCount": 308,
+      "verticalWrongCount": 13
+    },
+    {
+      "ratio": 1.42,
+      "horizontalMisjudgment": 0.10466666666666667,
+      "verticalMisjudgment": 0.004333333333333333,
+      "horizontalWrongCount": 314,
+      "verticalWrongCount": 13
+    },
+    {
+      "ratio": 1.43,
+      "horizontalMisjudgment": 0.10666666666666667,
+      "verticalMisjudgment": 0.004,
+      "horizontalWrongCount": 320,
+      "verticalWrongCount": 12
+    },
+    {
+      "ratio": 1.44,
+      "horizontalMisjudgment": 0.108,
+      "verticalMisjudgment": 0.004,
+      "horizontalWrongCount": 324,
+      "verticalWrongCount": 12
+    },
+    {
+      "ratio": 1.45,
+      "horizontalMisjudgment": 0.11,
+      "verticalMisjudgment": 0.004,
+      "horizontalWrongCount": 330,
+      "verticalWrongCount": 12
+    },
+    {
+      "ratio": 1.46,
+      "horizontalMisjudgment": 0.11333333333333333,
+      "verticalMisjudgment": 0.004,
+      "horizontalWrongCount": 340,
+      "verticalWrongCount": 12
+    },
+    {
+      "ratio": 1.47,
+      "horizontalMisjudgment": 0.116,
+      "verticalMisjudgment": 0.0033333333333333335,
+      "horizontalWrongCount": 348,
+      "verticalWrongCount": 10
+    },
+    {
+      "ratio": 1.48,
+      "horizontalMisjudgment": 0.12,
+      "verticalMisjudgment": 0.003,
+      "horizontalWrongCount": 360,
+      "verticalWrongCount": 9
+    },
+    {
+      "ratio": 1.49,
+      "horizontalMisjudgment": 0.124,
+      "verticalMisjudgment": 0.003,
+      "horizontalWrongCount": 372,
+      "verticalWrongCount": 9
+    },
+    {
+      "ratio": 1.5,
+      "horizontalMisjudgment": 0.12466666666666666,
+      "verticalMisjudgment": 0.003,
+      "horizontalWrongCount": 374,
+      "verticalWrongCount": 9
+    },
+    {
+      "ratio": 1.51,
+      "horizontalMisjudgment": 0.128,
+      "verticalMisjudgment": 0.003,
+      "horizontalWrongCount": 384,
+      "verticalWrongCount": 9
+    },
+    {
+      "ratio": 1.52,
+      "horizontalMisjudgment": 0.13033333333333333,
+      "verticalMisjudgment": 0.003,
+      "horizontalWrongCount": 391,
+      "verticalWrongCount": 9
+    },
+    {
+      "ratio": 1.53,
+      "horizontalMisjudgment": 0.13166666666666665,
+      "verticalMisjudgment": 0.003,
+      "horizontalWrongCount": 395,
+      "verticalWrongCount": 9
+    },
+    {
+      "ratio": 1.54,
+      "horizontalMisjudgment": 0.13333333333333333,
+      "verticalMisjudgment": 0.003,
+      "horizontalWrongCount": 400,
+      "verticalWrongCount": 9
+    },
+    {
+      "ratio": 1.55,
+      "horizontalMisjudgment": 0.13433333333333333,
+      "verticalMisjudgment": 0.0026666666666666666,
+      "horizontalWrongCount": 403,
+      "verticalWrongCount": 8
+    },
+    {
+      "ratio": 1.56,
+      "horizontalMisjudgment": 0.13666666666666666,
+      "verticalMisjudgment": 0.0023333333333333335,
+      "horizontalWrongCount": 410,
+      "verticalWrongCount": 7
+    },
+    {
+      "ratio": 1.57,
+      "horizontalMisjudgment": 0.137,
+      "verticalMisjudgment": 0.0023333333333333335,
+      "horizontalWrongCount": 411,
+      "verticalWrongCount": 7
+    },
+    {
+      "ratio": 1.58,
+      "horizontalMisjudgment": 0.13833333333333334,
+      "verticalMisjudgment": 0.0023333333333333335,
+      "horizontalWrongCount": 415,
+      "verticalWrongCount": 7
+    },
+    {
+      "ratio": 1.59,
+      "horizontalMisjudgment": 0.142,
+      "verticalMisjudgment": 0.0023333333333333335,
+      "horizontalWrongCount": 426,
+      "verticalWrongCount": 7
+    },
+    {
+      "ratio": 1.6,
+      "horizontalMisjudgment": 0.14366666666666666,
+      "verticalMisjudgment": 0.0023333333333333335,
+      "horizontalWrongCount": 431,
+      "verticalWrongCount": 7
+    },
+    {
+      "ratio": 1.61,
+      "horizontalMisjudgment": 0.14666666666666667,
+      "verticalMisjudgment": 0.0023333333333333335,
+      "horizontalWrongCount": 440,
+      "verticalWrongCount": 7
+    },
+    {
+      "ratio": 1.62,
+      "horizontalMisjudgment": 0.14966666666666667,
+      "verticalMisjudgment": 0.002,
+      "horizontalWrongCount": 449,
+      "verticalWrongCount": 6
+    },
+    {
+      "ratio": 1.63,
+      "horizontalMisjudgment": 0.152,
+      "verticalMisjudgment": 0.002,
+      "horizontalWrongCount": 456,
+      "verticalWrongCount": 6
+    },
+    {
+      "ratio": 1.64,
+      "horizontalMisjudgment": 0.15366666666666667,
+      "verticalMisjudgment": 0.002,
+      "horizontalWrongCount": 461,
+      "verticalWrongCount": 6
+    },
+    {
+      "ratio": 1.65,
+      "horizontalMisjudgment": 0.155,
+      "verticalMisjudgment": 0.002,
+      "horizontalWrongCount": 465,
+      "verticalWrongCount": 6
+    },
+    {
+      "ratio": 1.66,
+      "horizontalMisjudgment": 0.15733333333333333,
+      "verticalMisjudgment": 0.002,
+      "horizontalWrongCount": 472,
+      "verticalWrongCount": 6
+    },
+    {
+      "ratio": 1.67,
+      "horizontalMisjudgment": 0.15866666666666668,
+      "verticalMisjudgment": 0.002,
+      "horizontalWrongCount": 476,
+      "verticalWrongCount": 6
+    },
+    {
+      "ratio": 1.68,
+      "horizontalMisjudgment": 0.16133333333333333,
+      "verticalMisjudgment": 0.002,
+      "horizontalWrongCount": 484,
+      "verticalWrongCount": 6
+    },
+    {
+      "ratio": 1.69,
+      "horizontalMisjudgment": 0.16333333333333333,
+      "verticalMisjudgment": 0.002,
+      "horizontalWrongCount": 490,
+      "verticalWrongCount": 6
+    },
+    {
+      "ratio": 1.7,
+      "horizontalMisjudgment": 0.164,
+      "verticalMisjudgment": 0.002,
+      "horizontalWrongCount": 492,
+      "verticalWrongCount": 6
+    },
+    {
+      "ratio": 1.71,
+      "horizontalMisjudgment": 0.16766666666666666,
+      "verticalMisjudgment": 0.002,
+      "horizontalWrongCount": 503,
+      "verticalWrongCount": 6
+    },
+    {
+      "ratio": 1.72,
+      "horizontalMisjudgment": 0.16966666666666666,
+      "verticalMisjudgment": 0.002,
+      "horizontalWrongCount": 509,
+      "verticalWrongCount": 6
+    },
+    {
+      "ratio": 1.73,
+      "horizontalMisjudgment": 0.17133333333333334,
+      "verticalMisjudgment": 0.002,
+      "horizontalWrongCount": 514,
+      "verticalWrongCount": 6
+    },
+    {
+      "ratio": 1.74,
+      "horizontalMisjudgment": 0.17266666666666666,
+      "verticalMisjudgment": 0.002,
+      "horizontalWrongCount": 518,
+      "verticalWrongCount": 6
+    },
+    {
+      "ratio": 1.75,
+      "horizontalMisjudgment": 0.17366666666666666,
+      "verticalMisjudgment": 0.002,
+      "horizontalWrongCount": 521,
+      "verticalWrongCount": 6
+    },
+    {
+      "ratio": 1.76,
+      "horizontalMisjudgment": 0.17533333333333334,
+      "verticalMisjudgment": 0.002,
+      "horizontalWrongCount": 526,
+      "verticalWrongCount": 6
+    },
+    {
+      "ratio": 1.77,
+      "horizontalMisjudgment": 0.18,
+      "verticalMisjudgment": 0.002,
+      "horizontalWrongCount": 540,
+      "verticalWrongCount": 6
+    },
+    {
+      "ratio": 1.78,
+      "horizontalMisjudgment": 0.18166666666666667,
+      "verticalMisjudgment": 0.0016666666666666668,
+      "horizontalWrongCount": 545,
+      "verticalWrongCount": 5
+    },
+    {
+      "ratio": 1.79,
+      "horizontalMisjudgment": 0.18366666666666667,
+      "verticalMisjudgment": 0.0016666666666666668,
+      "horizontalWrongCount": 551,
+      "verticalWrongCount": 5
+    },
+    {
+      "ratio": 1.8,
+      "horizontalMisjudgment": 0.18633333333333332,
+      "verticalMisjudgment": 0.0016666666666666668,
+      "horizontalWrongCount": 559,
+      "verticalWrongCount": 5
+    },
+    {
+      "ratio": 1.81,
+      "horizontalMisjudgment": 0.18966666666666668,
+      "verticalMisjudgment": 0.0016666666666666668,
+      "horizontalWrongCount": 569,
+      "verticalWrongCount": 5
+    },
+    {
+      "ratio": 1.82,
+      "horizontalMisjudgment": 0.19233333333333333,
+      "verticalMisjudgment": 0.0016666666666666668,
+      "horizontalWrongCount": 577,
+      "verticalWrongCount": 5
+    },
+    {
+      "ratio": 1.83,
+      "horizontalMisjudgment": 0.19466666666666665,
+      "verticalMisjudgment": 0.0016666666666666668,
+      "horizontalWrongCount": 584,
+      "verticalWrongCount": 5
+    },
+    {
+      "ratio": 1.84,
+      "horizontalMisjudgment": 0.196,
+      "verticalMisjudgment": 0.0016666666666666668,
+      "horizontalWrongCount": 588,
+      "verticalWrongCount": 5
+    },
+    {
+      "ratio": 1.85,
+      "horizontalMisjudgment": 0.197,
+      "verticalMisjudgment": 0.0016666666666666668,
+      "horizontalWrongCount": 591,
+      "verticalWrongCount": 5
+    },
+    {
+      "ratio": 1.86,
+      "horizontalMisjudgment": 0.19866666666666666,
+      "verticalMisjudgment": 0.0016666666666666668,
+      "horizontalWrongCount": 596,
+      "verticalWrongCount": 5
+    },
+    {
+      "ratio": 1.87,
+      "horizontalMisjudgment": 0.201,
+      "verticalMisjudgment": 0.0016666666666666668,
+      "horizontalWrongCount": 603,
+      "verticalWrongCount": 5
+    },
+    {
+      "ratio": 1.88,
+      "horizontalMisjudgment": 0.202,
+      "verticalMisjudgment": 0.0016666666666666668,
+      "horizontalWrongCount": 606,
+      "verticalWrongCount": 5
+    },
+    {
+      "ratio": 1.89,
+      "horizontalMisjudgment": 0.204,
+      "verticalMisjudgment": 0.0016666666666666668,
+      "horizontalWrongCount": 612,
+      "verticalWrongCount": 5
+    },
+    {
+      "ratio": 1.9,
+      "horizontalMisjudgment": 0.206,
+      "verticalMisjudgment": 0.0016666666666666668,
+      "horizontalWrongCount": 618,
+      "verticalWrongCount": 5
+    },
+    {
+      "ratio": 1.91,
+      "horizontalMisjudgment": 0.20933333333333334,
+      "verticalMisjudgment": 0.0013333333333333333,
+      "horizontalWrongCount": 628,
+      "verticalWrongCount": 4
+    },
+    {
+      "ratio": 1.92,
+      "horizontalMisjudgment": 0.211,
+      "verticalMisjudgment": 0.001,
+      "horizontalWrongCount": 633,
+      "verticalWrongCount": 3
+    },
+    {
+      "ratio": 1.93,
+      "horizontalMisjudgment": 0.21233333333333335,
+      "verticalMisjudgment": 0.001,
+      "horizontalWrongCount": 637,
+      "verticalWrongCount": 3
+    },
+    {
+      "ratio": 1.94,
+      "horizontalMisjudgment": 0.21433333333333332,
+      "verticalMisjudgment": 0.001,
+      "horizontalWrongCount": 643,
+      "verticalWrongCount": 3
+    },
+    {
+      "ratio": 1.95,
+      "horizontalMisjudgment": 0.21766666666666667,
+      "verticalMisjudgment": 0.001,
+      "horizontalWrongCount": 653,
+      "verticalWrongCount": 3
+    },
+    {
+      "ratio": 1.96,
+      "horizontalMisjudgment": 0.21866666666666668,
+      "verticalMisjudgment": 0.001,
+      "horizontalWrongCount": 656,
+      "verticalWrongCount": 3
+    },
+    {
+      "ratio": 1.97,
+      "horizontalMisjudgment": 0.22066666666666668,
+      "verticalMisjudgment": 0.001,
+      "horizontalWrongCount": 662,
+      "verticalWrongCount": 3
+    },
+    {
+      "ratio": 1.98,
+      "horizontalMisjudgment": 0.22233333333333333,
+      "verticalMisjudgment": 0.001,
+      "horizontalWrongCount": 667,
+      "verticalWrongCount": 3
+    },
+    {
+      "ratio": 1.99,
+      "horizontalMisjudgment": 0.225,
+      "verticalMisjudgment": 0.0006666666666666666,
+      "horizontalWrongCount": 675,
+      "verticalWrongCount": 2
+    },
+    {
+      "ratio": 2,
+      "horizontalMisjudgment": 0.225,
+      "verticalMisjudgment": 0.0006666666666666666,
+      "horizontalWrongCount": 675,
+      "verticalWrongCount": 2
+    },
+    {
+      "ratio": 2.01,
+      "horizontalMisjudgment": 0.22933333333333333,
+      "verticalMisjudgment": 0.0006666666666666666,
+      "horizontalWrongCount": 688,
+      "verticalWrongCount": 2
+    },
+    {
+      "ratio": 2.02,
+      "horizontalMisjudgment": 0.23066666666666666,
+      "verticalMisjudgment": 0.0006666666666666666,
+      "horizontalWrongCount": 692,
+      "verticalWrongCount": 2
+    },
+    {
+      "ratio": 2.03,
+      "horizontalMisjudgment": 0.23166666666666666,
+      "verticalMisjudgment": 0.0006666666666666666,
+      "horizontalWrongCount": 695,
+      "verticalWrongCount": 2
+    },
+    {
+      "ratio": 2.04,
+      "horizontalMisjudgment": 0.23266666666666666,
+      "verticalMisjudgment": 0.0006666666666666666,
+      "horizontalWrongCount": 698,
+      "verticalWrongCount": 2
+    },
+    {
+      "ratio": 2.05,
+      "horizontalMisjudgment": 0.234,
+      "verticalMisjudgment": 0.0006666666666666666,
+      "horizontalWrongCount": 702,
+      "verticalWrongCount": 2
+    },
+    {
+      "ratio": 2.06,
+      "horizontalMisjudgment": 0.237,
+      "verticalMisjudgment": 0.0006666666666666666,
+      "horizontalWrongCount": 711,
+      "verticalWrongCount": 2
+    },
+    {
+      "ratio": 2.07,
+      "horizontalMisjudgment": 0.23933333333333334,
+      "verticalMisjudgment": 0.0006666666666666666,
+      "horizontalWrongCount": 718,
+      "verticalWrongCount": 2
+    },
+    {
+      "ratio": 2.08,
+      "horizontalMisjudgment": 0.24066666666666667,
+      "verticalMisjudgment": 0.0006666666666666666,
+      "horizontalWrongCount": 722,
+      "verticalWrongCount": 2
+    },
+    {
+      "ratio": 2.09,
+      "horizontalMisjudgment": 0.243,
+      "verticalMisjudgment": 0.0006666666666666666,
+      "horizontalWrongCount": 729,
+      "verticalWrongCount": 2
+    },
+    {
+      "ratio": 2.1,
+      "horizontalMisjudgment": 0.24433333333333335,
+      "verticalMisjudgment": 0.0006666666666666666,
+      "horizontalWrongCount": 733,
+      "verticalWrongCount": 2
+    },
+    {
+      "ratio": 2.11,
+      "horizontalMisjudgment": 0.246,
+      "verticalMisjudgment": 0.0006666666666666666,
+      "horizontalWrongCount": 738,
+      "verticalWrongCount": 2
+    },
+    {
+      "ratio": 2.12,
+      "horizontalMisjudgment": 0.247,
+      "verticalMisjudgment": 0.0006666666666666666,
+      "horizontalWrongCount": 741,
+      "verticalWrongCount": 2
+    },
+    {
+      "ratio": 2.13,
+      "horizontalMisjudgment": 0.249,
+      "verticalMisjudgment": 0.0006666666666666666,
+      "horizontalWrongCount": 747,
+      "verticalWrongCount": 2
+    },
+    {
+      "ratio": 2.14,
+      "horizontalMisjudgment": 0.249,
+      "verticalMisjudgment": 0.0006666666666666666,
+      "horizontalWrongCount": 747,
+      "verticalWrongCount": 2
+    },
+    {
+      "ratio": 2.15,
+      "horizontalMisjudgment": 0.25066666666666665,
+      "verticalMisjudgment": 0.0006666666666666666,
+      "horizontalWrongCount": 752,
+      "verticalWrongCount": 2
+    },
+    {
+      "ratio": 2.16,
+      "horizontalMisjudgment": 0.253,
+      "verticalMisjudgment": 0.0006666666666666666,
+      "horizontalWrongCount": 759,
+      "verticalWrongCount": 2
+    },
+    {
+      "ratio": 2.17,
+      "horizontalMisjudgment": 0.25433333333333336,
+      "verticalMisjudgment": 0.0006666666666666666,
+      "horizontalWrongCount": 763,
+      "verticalWrongCount": 2
+    },
+    {
+      "ratio": 2.18,
+      "horizontalMisjudgment": 0.256,
+      "verticalMisjudgment": 0.0006666666666666666,
+      "horizontalWrongCount": 768,
+      "verticalWrongCount": 2
+    },
+    {
+      "ratio": 2.19,
+      "horizontalMisjudgment": 0.257,
+      "verticalMisjudgment": 0.0006666666666666666,
+      "horizontalWrongCount": 771,
+      "verticalWrongCount": 2
+    },
+    {
+      "ratio": 2.2,
+      "horizontalMisjudgment": 0.25866666666666666,
+      "verticalMisjudgment": 0.0006666666666666666,
+      "horizontalWrongCount": 776,
+      "verticalWrongCount": 2
+    },
+    {
+      "ratio": 2.21,
+      "horizontalMisjudgment": 0.26266666666666666,
+      "verticalMisjudgment": 0.0006666666666666666,
+      "horizontalWrongCount": 788,
+      "verticalWrongCount": 2
+    },
+    {
+      "ratio": 2.22,
+      "horizontalMisjudgment": 0.2643333333333333,
+      "verticalMisjudgment": 0.0006666666666666666,
+      "horizontalWrongCount": 793,
+      "verticalWrongCount": 2
+    },
+    {
+      "ratio": 2.23,
+      "horizontalMisjudgment": 0.267,
+      "verticalMisjudgment": 0.0006666666666666666,
+      "horizontalWrongCount": 801,
+      "verticalWrongCount": 2
+    },
+    {
+      "ratio": 2.24,
+      "horizontalMisjudgment": 0.268,
+      "verticalMisjudgment": 0.0006666666666666666,
+      "horizontalWrongCount": 804,
+      "verticalWrongCount": 2
+    },
+    {
+      "ratio": 2.25,
+      "horizontalMisjudgment": 0.27,
+      "verticalMisjudgment": 0.0006666666666666666,
+      "horizontalWrongCount": 810,
+      "verticalWrongCount": 2
+    },
+    {
+      "ratio": 2.26,
+      "horizontalMisjudgment": 0.2733333333333333,
+      "verticalMisjudgment": 0.0006666666666666666,
+      "horizontalWrongCount": 820,
+      "verticalWrongCount": 2
+    },
+    {
+      "ratio": 2.27,
+      "horizontalMisjudgment": 0.2743333333333333,
+      "verticalMisjudgment": 0.0006666666666666666,
+      "horizontalWrongCount": 823,
+      "verticalWrongCount": 2
+    },
+    {
+      "ratio": 2.28,
+      "horizontalMisjudgment": 0.2753333333333333,
+      "verticalMisjudgment": 0.0006666666666666666,
+      "horizontalWrongCount": 826,
+      "verticalWrongCount": 2
+    },
+    {
+      "ratio": 2.29,
+      "horizontalMisjudgment": 0.2776666666666667,
+      "verticalMisjudgment": 0.0006666666666666666,
+      "horizontalWrongCount": 833,
+      "verticalWrongCount": 2
+    },
+    {
+      "ratio": 2.3,
+      "horizontalMisjudgment": 0.2796666666666667,
+      "verticalMisjudgment": 0.0006666666666666666,
+      "horizontalWrongCount": 839,
+      "verticalWrongCount": 2
+    },
+    {
+      "ratio": 2.31,
+      "horizontalMisjudgment": 0.2823333333333333,
+      "verticalMisjudgment": 0.0006666666666666666,
+      "horizontalWrongCount": 847,
+      "verticalWrongCount": 2
+    },
+    {
+      "ratio": 2.32,
+      "horizontalMisjudgment": 0.2836666666666667,
+      "verticalMisjudgment": 0.0006666666666666666,
+      "horizontalWrongCount": 851,
+      "verticalWrongCount": 2
+    },
+    {
+      "ratio": 2.33,
+      "horizontalMisjudgment": 0.2846666666666667,
+      "verticalMisjudgment": 0.0006666666666666666,
+      "horizontalWrongCount": 854,
+      "verticalWrongCount": 2
+    },
+    {
+      "ratio": 2.34,
+      "horizontalMisjudgment": 0.2866666666666667,
+      "verticalMisjudgment": 0.0006666666666666666,
+      "horizontalWrongCount": 860,
+      "verticalWrongCount": 2
+    },
+    {
+      "ratio": 2.35,
+      "horizontalMisjudgment": 0.2886666666666667,
+      "verticalMisjudgment": 0.0006666666666666666,
+      "horizontalWrongCount": 866,
+      "verticalWrongCount": 2
+    },
+    {
+      "ratio": 2.36,
+      "horizontalMisjudgment": 0.289,
+      "verticalMisjudgment": 0.0006666666666666666,
+      "horizontalWrongCount": 867,
+      "verticalWrongCount": 2
+    },
+    {
+      "ratio": 2.37,
+      "horizontalMisjudgment": 0.292,
+      "verticalMisjudgment": 0.0006666666666666666,
+      "horizontalWrongCount": 876,
+      "verticalWrongCount": 2
+    },
+    {
+      "ratio": 2.38,
+      "horizontalMisjudgment": 0.293,
+      "verticalMisjudgment": 0.0006666666666666666,
+      "horizontalWrongCount": 879,
+      "verticalWrongCount": 2
+    },
+    {
+      "ratio": 2.39,
+      "horizontalMisjudgment": 0.29533333333333334,
+      "verticalMisjudgment": 0.0006666666666666666,
+      "horizontalWrongCount": 886,
+      "verticalWrongCount": 2
+    },
+    {
+      "ratio": 2.4,
+      "horizontalMisjudgment": 0.29733333333333334,
+      "verticalMisjudgment": 0.0006666666666666666,
+      "horizontalWrongCount": 892,
+      "verticalWrongCount": 2
+    },
+    {
+      "ratio": 2.41,
+      "horizontalMisjudgment": 0.3,
+      "verticalMisjudgment": 0.0006666666666666666,
+      "horizontalWrongCount": 900,
+      "verticalWrongCount": 2
+    },
+    {
+      "ratio": 2.42,
+      "horizontalMisjudgment": 0.30233333333333334,
+      "verticalMisjudgment": 0.0006666666666666666,
+      "horizontalWrongCount": 907,
+      "verticalWrongCount": 2
+    },
+    {
+      "ratio": 2.43,
+      "horizontalMisjudgment": 0.30466666666666664,
+      "verticalMisjudgment": 0.0003333333333333333,
+      "horizontalWrongCount": 914,
+      "verticalWrongCount": 1
+    },
+    {
+      "ratio": 2.44,
+      "horizontalMisjudgment": 0.30566666666666664,
+      "verticalMisjudgment": 0.0003333333333333333,
+      "horizontalWrongCount": 917,
+      "verticalWrongCount": 1
+    },
+    {
+      "ratio": 2.45,
+      "horizontalMisjudgment": 0.308,
+      "verticalMisjudgment": 0.0003333333333333333,
+      "horizontalWrongCount": 924,
+      "verticalWrongCount": 1
+    },
+    {
+      "ratio": 2.46,
+      "horizontalMisjudgment": 0.30933333333333335,
+      "verticalMisjudgment": 0.0003333333333333333,
+      "horizontalWrongCount": 928,
+      "verticalWrongCount": 1
+    },
+    {
+      "ratio": 2.47,
+      "horizontalMisjudgment": 0.31066666666666665,
+      "verticalMisjudgment": 0.0003333333333333333,
+      "horizontalWrongCount": 932,
+      "verticalWrongCount": 1
+    },
+    {
+      "ratio": 2.48,
+      "horizontalMisjudgment": 0.313,
+      "verticalMisjudgment": 0.0003333333333333333,
+      "horizontalWrongCount": 939,
+      "verticalWrongCount": 1
+    },
+    {
+      "ratio": 2.49,
+      "horizontalMisjudgment": 0.31466666666666665,
+      "verticalMisjudgment": 0.0003333333333333333,
+      "horizontalWrongCount": 944,
+      "verticalWrongCount": 1
+    },
+    {
+      "ratio": 2.5,
+      "horizontalMisjudgment": 0.315,
+      "verticalMisjudgment": 0.0003333333333333333,
+      "horizontalWrongCount": 945,
+      "verticalWrongCount": 1
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "gesture/bench/calibrate-direction.mjs",
+  "method": "ratio-crossing-of-horizontal-and-vertical-misjudgment-curves + jitter-noise-floor-at-1/N",
+  "seed": 20261202,
+  "tolerance": 0.2,
+  "constants": {
+    "ratioThreshold": 0.904,
+    "minDisplacement": 19,
+    "itemHeight": 56
+  },
+  "crossing": {
+    "ratio": 0.904,
+    "errorRate": 0.024429,
+    "horizontalError": 0.024429,
+    "verticalError": 0.024429,
+    "interpolated": true,
+    "gridStep": 0.01
+  },
+  "misjudgmentBound": {
+    "gestureSamples": 6000,
+    "bound": 0.00016666666666666666,
+    "targetBound": 0.01,
+    "sufficient": true
+  },
+  "minDisplacementCalibration": {
+    "quantile": 18.868,
+    "sampleCount": 3000,
+    "bound": 0.0003333333333333333,
+    "achievedFalseTriggerRate": 0.000333
+  },
+  "heightStrata": [
+    {
+      "itemHeight": 48,
+      "crossingRatio": 0.93,
+      "crossingErrorRate": 0.021
+    },
+    {
+      "itemHeight": 96,
+      "crossingRatio": 0.877,
+      "crossingErrorRate": 0.027667
+    },
+    {
+      "itemHeight": 240,
+      "crossingRatio": 0.93,
+      "crossingErrorRate": 0.022
+    }
+  ],
+  "stratumCrossingSpread": 0.05300000000000005,
+  "heldOutValidation": {
+    "seed": 2667729131,
+    "horizontalMisjudgmentRate": 0.028333,
+    "verticalMisjudgmentRate": 0.017333,
+    "jitterFalseTriggerRate": 0
+  }
+}
