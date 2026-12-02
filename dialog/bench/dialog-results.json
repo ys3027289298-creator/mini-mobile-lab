@@ -1,0 +1,412 @@
+{
+  "meta": {
+    "scenario": "dialog-cancel-close-restore-back",
+    "generatedAt": "2026-12-02T16:47:11.969Z",
+    "tolerance": 0.2,
+    "node": "v18.19.1"
+  },
+  "spec": {
+    "perceivedFeedbackMs": 100,
+    "closeFormula": "T_close = T_local_commit；T_rtt 不计入",
+    "persistInclude": [
+      "prefs",
+      "nav"
+    ],
+    "persistExclude": [
+      "stack",
+      "drafts",
+      "notices",
+      "reports",
+      "outbox"
+    ],
+    "backPaths": 2
+  },
+  "conclusions": [
+    {
+      "id": "close-timing",
+      "claim": "取消后本地同步关闭，关闭耗时等于本地状态更新耗时；网络往返在关闭之后，超过 100ms 感知阈值的本地反馈不允许等待网络",
+      "thresholdMs": 100,
+      "measured": {
+        "localCommitMedianMs": 0.0241,
+        "localCommitP99Ms": 0.938,
+        "localCommitMaxMs": 2.7756,
+        "scriptedNetworkRttMs": 5000,
+        "closedBeforeNetworkAck": true,
+        "slowRequestInFlightAfterClose": true,
+        "reportStatusAfterAck": "sent"
+      },
+      "check": {
+        "name": "local-commit-under-100ms-budget",
+        "ok": true
+      }
+    },
+    {
+      "id": "persist-scope",
+      "claim": "保存范围是显式偏好 + 导航栈；对话框栈/打开标志/勾选草稿等瞬态状态排除，重建不复活、勾选不残留",
+      "measured": {
+        "checkboxLeakInPayload": false,
+        "restore1Depth": 0,
+        "restore1Prefs": {},
+        "restore2DontAskAgain": true,
+        "reminderShownAfterPref": false
+      },
+      "check": {
+        "name": "explicit-dont-ask-pref-survives-restore",
+        "ok": true
+      }
+    },
+    {
+      "id": "back-paths",
+      "claim": "返回同时覆盖页面收到事件与系统先关对话框两条路径，汇合到幂等关闭；单路径旧实现会直接退出并留下后台对话框",
+      "measured": {
+        "paths": 2,
+        "traces": [
+          {
+            "scenario": "page-receives-back",
+            "firstPress": {
+              "channel": "page-back",
+              "action": "close_dialog",
+              "id": "back-a",
+              "source": "back_page"
+            },
+            "secondPress": {
+              "channel": "page-back",
+              "action": "navigate_back",
+              "via": "nav",
+              "navDepth": 1
+            },
+            "dialogDepthAfter": 0
+          },
+          {
+            "scenario": "system-dismisss-dialog",
+            "firstPress": {
+              "channel": "system-dialog-dismiss",
+              "handled": true,
+              "action": "system_close_dialog",
+              "id": "back-b",
+              "source": "system_back"
+            },
+            "secondPress": {
+              "channel": "page-back",
+              "action": "navigate_back",
+              "via": "nav",
+              "navDepth": 1
+            },
+            "dialogDepthAfter": 0
+          },
+          {
+            "scenario": "legacy-page-only",
+            "firstPress": {
+              "channel": "system-dialog-dismiss",
+              "handled": false,
+              "defaultExits": 1
+            },
+            "dialogStillOpen": true,
+            "topId": "legacy-d"
+          },
+          {
+            "scenario": "race-idempotent",
+            "pageCloseAction": "close_dialog",
+            "lateSystemAction": "already_closed",
+            "secondBackAction": "navigate_back",
+            "reportSends": 1,
+            "reportCount": 1
+          }
+        ],
+        "legacyDefaultExits": 1
+      },
+      "check": {
+        "name": "back-race-idempotent-no-duplicate-report",
+        "ok": true
+      }
+    }
+  ],
+  "replay": {
+    "runs": 2,
+    "identicalSnapshot": true,
+    "identicalEventLog": true,
+    "logReplayMatchesSnapshot": true,
+    "eventCount": 11
+  },
+  "timing": {
+    "iterations": 300,
+    "medianMs": 0.0241,
+    "p99Ms": 0.938,
+    "maxMs": 2.7756,
+    "budgetMs": 100,
+    "allWithinBudget": true
+  },
+  "focus": {
+    "first": "cancel",
+    "tab1": "dont-ask",
+    "tab2": "confirm",
+    "tab3": "cancel",
+    "shift": "confirm",
+    "restore": {
+      "ok": true,
+      "focused": "cancel-btn"
+    }
+  },
+  "back": [
+    {
+      "scenario": "page-receives-back",
+      "firstPress": {
+        "channel": "page-back",
+        "action": "close_dialog",
+        "id": "back-a",
+        "source": "back_page"
+      },
+      "secondPress": {
+        "channel": "page-back",
+        "action": "navigate_back",
+        "via": "nav",
+        "navDepth": 1
+      },
+      "dialogDepthAfter": 0
+    },
+    {
+      "scenario": "system-dismisss-dialog",
+      "firstPress": {
+        "channel": "system-dialog-dismiss",
+        "handled": true,
+        "action": "system_close_dialog",
+        "id": "back-b",
+        "source": "system_back"
+      },
+      "secondPress": {
+        "channel": "page-back",
+        "action": "navigate_back",
+        "via": "nav",
+        "navDepth": 1
+      },
+      "dialogDepthAfter": 0
+    },
+    {
+      "scenario": "legacy-page-only",
+      "firstPress": {
+        "channel": "system-dialog-dismiss",
+        "handled": false,
+        "defaultExits": 1
+      },
+      "dialogStillOpen": true,
+      "topId": "legacy-d"
+    },
+    {
+      "scenario": "race-idempotent",
+      "pageCloseAction": "close_dialog",
+      "lateSystemAction": "already_closed",
+      "secondBackAction": "navigate_back",
+      "reportSends": 1,
+      "reportCount": 1
+    }
+  ],
+  "strategyChoice": {
+    "chosen": "custom-overlay",
+    "chosenLabel": "自绘遮罩层",
+    "ranked": [
+      "custom-overlay",
+      "native"
+    ],
+    "rows": [
+      {
+        "id": "native",
+        "label": "系统原生对话框",
+        "consistencyCost": 0.15,
+        "residualConsistencyCost": 0.15,
+        "customizationFreedom": 0.25,
+        "safeguards": [],
+        "feasible": true
+      },
+      {
+        "id": "custom-overlay",
+        "label": "自绘遮罩层",
+        "consistencyCost": 0.85,
+        "residualConsistencyCost": 0,
+        "customizationFreedom": 0.95,
+        "safeguards": [
+          "local-first-close",
+          "dual-back-paths",
+          "restore-scope",
+          "focus-management",
+          "deterministic-replay"
+        ],
+        "feasible": true
+      }
+    ],
+    "budget": 0.35,
+    "feasibleCount": 2,
+    "noFeasible": false,
+    "rule": "一致性残余成本 <= 预算为安全闸；达标后按定制自由度降序，平手按残余成本升序"
+  },
+  "strategyBare": {
+    "chosen": "native",
+    "chosenLabel": "系统原生对话框",
+    "ranked": [
+      "native"
+    ],
+    "rows": [
+      {
+        "id": "native",
+        "label": "系统原生对话框",
+        "consistencyCost": 0.15,
+        "residualConsistencyCost": 0.15,
+        "customizationFreedom": 0.25,
+        "safeguards": [],
+        "feasible": true
+      },
+      {
+        "id": "custom-overlay",
+        "label": "自绘遮罩层",
+        "consistencyCost": 0.85,
+        "residualConsistencyCost": 0.85,
+        "customizationFreedom": 0.95,
+        "safeguards": [],
+        "feasible": false
+      }
+    ],
+    "budget": 0.35,
+    "feasibleCount": 1,
+    "noFeasible": false,
+    "rule": "一致性残余成本 <= 预算为安全闸；达标后按定制自由度降序，平手按残余成本升序"
+  },
+  "modality": {
+    "modality": "modal",
+    "blocksUnderlying": true,
+    "benefit": "阻断底层误操作，用户必须先处理对话框，决策路径确定",
+    "risk": "若返回/焦点处理有缺口，用户会被困住（本实现保证返回键永远先关栈顶，不会 trap）",
+    "backDismissGuaranteed": true
+  },
+  "storyTraceA": [
+    {
+      "step": "open-task-1",
+      "t": 2000100,
+      "depth": 1,
+      "top": "task-1"
+    },
+    {
+      "step": "check-dont-ask-draft",
+      "t": 2000150,
+      "depth": 1,
+      "top": "task-1"
+    },
+    {
+      "step": "click-cancel",
+      "t": 2000150,
+      "depth": 0,
+      "top": null,
+      "localMs": 0.0507,
+      "withinBudget": true,
+      "reportStatusAtClose": "pending"
+    },
+    {
+      "step": "cancel-report-in-flight",
+      "t": 2000150,
+      "depth": 0,
+      "top": null,
+      "slowRequestInFlight": true
+    },
+    {
+      "step": "network-ack-after-5000ms",
+      "t": 2005150,
+      "depth": 0,
+      "top": null,
+      "reportStatusAfterAck": "sent"
+    },
+    {
+      "step": "save-after-close",
+      "t": 2005150,
+      "depth": 0,
+      "top": null,
+      "checkboxLeakInPayload": false
+    },
+    {
+      "step": "rebuild-restore-1",
+      "t": 2005150,
+      "depth": 0,
+      "top": null,
+      "restoreOk": true,
+      "drafts": [],
+      "prefs": {}
+    },
+    {
+      "step": "confirm-and-remember-pref",
+      "t": 2005350,
+      "depth": 0,
+      "top": null,
+      "closed": "remind-1",
+      "pref": true
+    },
+    {
+      "step": "rebuild-restore-2",
+      "t": 2005350,
+      "depth": 0,
+      "top": null,
+      "restoreOk": true,
+      "dontAskAgain": true,
+      "shouldShowReminder": false
+    }
+  ],
+  "checks": [
+    {
+      "name": "cancel-closes-locally-before-network",
+      "ok": true
+    },
+    {
+      "name": "close-duration-formula-excludes-rtt",
+      "ok": true
+    },
+    {
+      "name": "local-commit-under-100ms-budget",
+      "ok": true
+    },
+    {
+      "name": "payload-excludes-checkbox-residue",
+      "ok": true
+    },
+    {
+      "name": "restore-does-not-resurrect-dialog",
+      "ok": true
+    },
+    {
+      "name": "explicit-dont-ask-pref-survives-restore",
+      "ok": true
+    },
+    {
+      "name": "same-script-twice-same-ui-state",
+      "ok": true
+    },
+    {
+      "name": "back-path-a-closes-dialog-then-navigates",
+      "ok": true
+    },
+    {
+      "name": "back-path-b-system-dismiss-converges",
+      "ok": true
+    },
+    {
+      "name": "legacy-single-path-bug-reproduced",
+      "ok": true
+    },
+    {
+      "name": "back-race-idempotent-no-duplicate-report",
+      "ok": true
+    },
+    {
+      "name": "focus-trap-cycles-and-restores",
+      "ok": true
+    },
+    {
+      "name": "strategy-selects-custom-with-safeguards",
+      "ok": true
+    },
+    {
+      "name": "strategy-falls-back-to-native-without-safeguards",
+      "ok": true
+    },
+    {
+      "name": "decision-dialog-is-modal",
+      "ok": true
+    }
+  ],
+  "pass": true
+}
