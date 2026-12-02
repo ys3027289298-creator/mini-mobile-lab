@@ -1,0 +1,156 @@
+{
+  "seed": 42,
+  "samples": {
+    "push": 1200,
+    "layerSamples": 1200,
+    "backOnlySamples": 1200
+  },
+  "layers": {
+    "samples": 1200,
+    "meanCompletedLayers": 1.2375,
+    "referenceMeanDepth": 1.2375,
+    "relativeError": 0,
+    "rule": "completedLayers = depthInHierarchy",
+    "naive": {
+      "meanNameSegments": 1.6641666666666666,
+      "relativeError": 0.34478114478114463
+    }
+  },
+  "backOnly": {
+    "samples": 1200,
+    "constructedLayers": 1672,
+    "markedLayers": 1672,
+    "markingRate": 1,
+    "referenceMarkingRate": 1,
+    "relativeError": 0,
+    "jumpAttemptsFromConstructed": 1200,
+    "rejectedJumps": 1200,
+    "rejectionRate": 1,
+    "materializedWithRealParams": 1200,
+    "materializedEmpty": 0,
+    "emptyParamRate": 0
+  },
+  "snapshot": {
+    "reference": {
+      "maxAgeMs": 86400000,
+      "condition": "savedAt finite && 0 <= age <= maxAgeMs"
+    },
+    "measuredCutoffMs": 86400000,
+    "cutoffRelativeError": 0,
+    "sweepPoints": 97,
+    "agreement": 1,
+    "restoredAfter24hPreservesPath": [
+      "/",
+      "/home/topics",
+      "/home/topics/topic",
+      "/detail"
+    ],
+    "staleFallsBackToCompletion": [
+      "/",
+      "/detail"
+    ],
+    "rejectsSnapshotWithoutTimestamp": true
+  },
+  "jump": {
+    "runs": 300,
+    "direct": {
+      "name": "direct",
+      "medianMs": 0.0004999935626983643,
+      "p95Ms": 0.002710014581680298,
+      "guardsRun": 0,
+      "guardCoverage": 0
+    },
+    "replay": {
+      "name": "replay",
+      "medianMs": 0.00845550000667572,
+      "p95Ms": 0.019721001386642456,
+      "guardsRun": 5,
+      "guardCoverage": 1
+    },
+    "rankedForCompletion": [
+      "direct",
+      "replay"
+    ],
+    "chosenForCompletion": "direct",
+    "rankedForUserJump": [
+      "replay",
+      "direct"
+    ],
+    "chosenForUserJump": "replay",
+    "rule": "filter by requiredCoverage → jumpMs asc → guardCoverage desc → name"
+  },
+  "replay": {
+    "equal": true,
+    "structure": [
+      {
+        "route": "/",
+        "params": {},
+        "backOnly": true
+      },
+      {
+        "route": "/home/topics",
+        "params": {},
+        "backOnly": true
+      },
+      {
+        "route": "/home/topics/topic",
+        "params": {
+          "id": "t1"
+        },
+        "backOnly": false
+      },
+      {
+        "route": "/message/chat",
+        "params": {
+          "id": "c1"
+        },
+        "backOnly": false
+      },
+      {
+        "route": "/promo",
+        "params": {
+          "id": "p1"
+        },
+        "backOnly": false
+      }
+    ],
+    "events": 7
+  },
+  "persistence": {
+    "mode": "restore",
+    "routes": [
+      "/",
+      "/home/topics",
+      "/home/topics/topic",
+      "/detail"
+    ],
+    "savedAt": 1700000000000
+  },
+  "concludes": {
+    "completionLayersRule": {
+      "statement": "压栈的下层数 = 目标页在层级中的深度（depth = 从目标页沿 parent 到根的边数）",
+      "measuredMeanCompletedLayers": 1.2375,
+      "referenceMeanDepth": 1.2375,
+      "relativeError": 0,
+      "tolerance": 0.2,
+      "withinTolerance": true
+    },
+    "backOnlyMark": {
+      "statement": "所有构造出来的下层带 backOnly=true，只用于返回；从它出发的正常跳转一律拒绝，先 materialize 才可跳",
+      "markingRate": 1,
+      "rejectionRate": 1,
+      "emptyParamRate": 0,
+      "tolerance": 0.2,
+      "withinTolerance": true
+    },
+    "snapshotRestore": {
+      "statement": "快照带 savedAt，只有时间戳合法且年龄 <= 24h 才恢复；否则退回按层级补全",
+      "measuredCutoffMs": 86400000,
+      "referenceMaxAgeMs": 86400000,
+      "cutoffRelativeError": 0,
+      "agreement": 1,
+      "tolerance": 0.2,
+      "withinTolerance": true
+    }
+  }
+}
