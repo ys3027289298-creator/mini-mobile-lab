@@ -1,0 +1,338 @@
+{
+  "meta": {
+    "scenario": "toast-stuck-queue-interrupt",
+    "generatedAt": "2026-12-02T19:01:18.384Z",
+    "node": "v18.19.1",
+    "tolerance": 0.2,
+    "trialsPerStrategy": 12000,
+    "seed": 20261203
+  },
+  "spec": {
+    "durationMs": 3000,
+    "maxQueue": 3,
+    "maxAcceptableWaitMs": 9000,
+    "errorPolicy": "interrupt-current-immediately",
+    "overflowDefault": "reject-new",
+    "dedup": "same-message",
+    "chosenStrategy": "timer-at-show"
+  },
+  "conclusions": [
+    {
+      "id": "duration",
+      "name": "展示时长",
+      "expected": 3000,
+      "measured": 3000,
+      "unit": "ms",
+      "withinTolerance": true,
+      "claim": "提示存活时间恒等于设定展示时长，从显示那一刻起算，与请求成败无关；取行业常用 3s。"
+    },
+    {
+      "id": "queue-length",
+      "name": "队列长度",
+      "expected": 3,
+      "measured": 3,
+      "unit": "条（不含在屏 1 条）",
+      "formula": "maxQueue = floor(maxAcceptableWaitMs / durationMs) = floor(9000 / 3000) = 3",
+      "maxAcceptableWaitMs": 9000,
+      "withinTolerance": true,
+      "claim": "有限队列长度由可接受最大等待除以单条展示时长定出；队尾最坏等待 Q×D = 9s。"
+    },
+    {
+      "id": "error-policy",
+      "name": "错误提示处理方式",
+      "expected": "interrupt-current-immediately",
+      "measured": "interrupt-current-immediately",
+      "withinTolerance": true,
+      "claim": "error/critical 不排队，打断当前提示立即显示；同名错误去重，不同错误连续抢占，最新错误立刻可见。"
+    }
+  ],
+  "replay": {
+    "script": "weak-net-stacking-v1",
+    "runs": 2,
+    "displayedCounts": [
+      6,
+      6
+    ],
+    "identicalTrace": true,
+    "expectedDisplayedCount": 6,
+    "actualDisplayedCount": 6,
+    "order": [
+      "资料已保存",
+      "网络超时，请重试",
+      "提交失败：字段为空",
+      "列表已刷新",
+      "草稿已同步",
+      "图片上传完成"
+    ],
+    "tally": {
+      "shown": 3,
+      "queued": 3,
+      "duplicate": 2,
+      "queueFull": 2,
+      "interrupted": 2
+    },
+    "stuckAfterDrain": 0
+  },
+  "strategyComparison": {
+    "ranking": [
+      {
+        "id": "timer-at-show",
+        "label": "定时器管理：显示即启动",
+        "residualRate": 0,
+        "stuck": 0,
+        "trials": 12000,
+        "complexityScore": 5,
+        "complexity": {
+          "id": "timer-at-show",
+          "label": "定时器管理（显示即启动）",
+          "triggerPrimitives": 1,
+          "eventListeners": 0,
+          "cleanupPoints": 2,
+          "requiredFallbackPaths": 0,
+          "edgeCases": [
+            "定时器漂移（只影响几百 ms 内的时长，关闭必然发生）",
+            "连续 show 时清掉旧定时器",
+            "打断 / clear 时使旧回调失效",
+            "页面卸载清理句柄"
+          ],
+          "notes": "时长就是配置的展示时长，可测试（注入时钟/调度器），与请求成败解耦。",
+          "edgeCaseCount": 4,
+          "complexityScore": 5
+        },
+        "rank": 1
+      },
+      {
+        "id": "animation-end",
+        "label": "动画结束事件管理",
+        "residualRate": 0.077917,
+        "stuck": 935,
+        "trials": 12000,
+        "complexityScore": 15,
+        "complexity": {
+          "id": "animation-end",
+          "label": "动画结束事件管理",
+          "triggerPrimitives": 1,
+          "eventListeners": 2,
+          "cleanupPoints": 4,
+          "requiredFallbackPaths": 1,
+          "edgeCases": [
+            "prefers-reduced-motion 下无动画",
+            "动画被 skip / cancel",
+            "后台标签页动画暂停",
+            "event.target 是子元素导致误判",
+            "元素未挂载或被重挂载",
+            "animation-duration: 0 不发事件"
+          ],
+          "notes": "与视觉同步是优点，但关闭正确性绑定在渲染管线；纯事件方案有确定性残留洞。",
+          "edgeCaseCount": 6,
+          "complexityScore": 15
+        },
+        "rank": 2
+      }
+    ],
+    "residual": [
+      {
+        "strategy": "timer-at-show",
+        "label": "定时器管理：显示即启动",
+        "trials": 12000,
+        "seed": 20261203,
+        "stuck": 0,
+        "closedOnTime": 12000,
+        "residualRate": 0,
+        "meanVisibleMs": 3000,
+        "faultCounts": {
+          "animationSkipped": 0,
+          "requestTimeout": 0
+        },
+        "faultModel": {
+          "animationSkipRate": 0.08,
+          "weakNetworkTimeoutRate": 0.35,
+          "animationMs": 2600,
+          "observeHorizonMs": 20000
+        }
+      },
+      {
+        "strategy": "animation-end",
+        "label": "动画结束事件管理",
+        "trials": 12000,
+        "seed": 20261203,
+        "stuck": 935,
+        "closedOnTime": 11065,
+        "residualRate": 0.077917,
+        "meanVisibleMs": 3955.75,
+        "faultCounts": {
+          "animationSkipped": 935,
+          "requestTimeout": 0
+        },
+        "faultModel": {
+          "animationSkipRate": 0.08,
+          "weakNetworkTimeoutRate": 0.35,
+          "animationMs": 2600,
+          "observeHorizonMs": 20000
+        }
+      },
+      {
+        "strategy": "callback-timer-buggy",
+        "label": "旧实现：定时器挂在请求成功回调里",
+        "trials": 12000,
+        "seed": 20261203,
+        "stuck": 4151,
+        "closedOnTime": 7849,
+        "residualRate": 0.345917,
+        "meanVisibleMs": 8880.58,
+        "faultCounts": {
+          "animationSkipped": 0,
+          "requestTimeout": 4151
+        },
+        "faultModel": {
+          "animationSkipRate": 0.08,
+          "weakNetworkTimeoutRate": 0.35,
+          "animationMs": 2600,
+          "observeHorizonMs": 20000
+        }
+      }
+    ],
+    "complexity": [
+      {
+        "id": "timer-at-show",
+        "label": "定时器管理（显示即启动）",
+        "triggerPrimitives": 1,
+        "eventListeners": 0,
+        "cleanupPoints": 2,
+        "requiredFallbackPaths": 0,
+        "edgeCases": [
+          "定时器漂移（只影响几百 ms 内的时长，关闭必然发生）",
+          "连续 show 时清掉旧定时器",
+          "打断 / clear 时使旧回调失效",
+          "页面卸载清理句柄"
+        ],
+        "notes": "时长就是配置的展示时长，可测试（注入时钟/调度器），与请求成败解耦。",
+        "edgeCaseCount": 4,
+        "complexityScore": 5
+      },
+      {
+        "id": "animation-end",
+        "label": "动画结束事件管理",
+        "triggerPrimitives": 1,
+        "eventListeners": 2,
+        "cleanupPoints": 4,
+        "requiredFallbackPaths": 1,
+        "edgeCases": [
+          "prefers-reduced-motion 下无动画",
+          "动画被 skip / cancel",
+          "后台标签页动画暂停",
+          "event.target 是子元素导致误判",
+          "元素未挂载或被重挂载",
+          "animation-duration: 0 不发事件"
+        ],
+        "notes": "与视觉同步是优点，但关闭正确性绑定在渲染管线；纯事件方案有确定性残留洞。",
+        "edgeCaseCount": 6,
+        "complexityScore": 15
+      }
+    ],
+    "legacyBuggyCallbackTimer": {
+      "strategy": "callback-timer-buggy",
+      "label": "旧实现：定时器挂在请求成功回调里",
+      "trials": 12000,
+      "seed": 20261203,
+      "stuck": 4151,
+      "closedOnTime": 7849,
+      "residualRate": 0.345917,
+      "meanVisibleMs": 8880.58,
+      "faultCounts": {
+        "animationSkipped": 0,
+        "requestTimeout": 4151
+      },
+      "faultModel": {
+        "animationSkipRate": 0.08,
+        "weakNetworkTimeoutRate": 0.35,
+        "animationMs": 2600,
+        "observeHorizonMs": 20000
+      }
+    },
+    "decision": "选择定时器管理（显示即启动）：残留率 0 对 ~8%，复杂度分更低，且时长可控、可注入时钟测试；动画结束事件仅作为视觉同步补充，若使用必须加定时器兜底，那本身就退化为定时器方案。"
+  },
+  "checks": [
+    {
+      "name": "replay-twice-same-count",
+      "ok": true,
+      "detail": "counts=[6,6]"
+    },
+    {
+      "name": "replay-twice-identical-trace",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "replay-expected-count",
+      "ok": true,
+      "detail": "got=6 expected=6"
+    },
+    {
+      "name": "replay-order-matches-spec",
+      "ok": true,
+      "detail": "资料已保存 > 网络超时，请重试 > 提交失败：字段为空 > 列表已刷新 > 草稿已同步 > 图片上传完成"
+    },
+    {
+      "name": "replay-no-stuck-toast",
+      "ok": true,
+      "detail": "stuck=0 final=null pending=0"
+    },
+    {
+      "name": "replay-tally",
+      "ok": true,
+      "detail": "{\"shown\":3,\"queued\":3,\"duplicate\":2,\"queueFull\":2,\"interrupted\":2}"
+    },
+    {
+      "name": "timer-armed-at-show-survives-request-timeout",
+      "ok": true,
+      "detail": "atD-1=true atD=true"
+    },
+    {
+      "name": "error-bypasses-full-queue",
+      "ok": true,
+      "detail": "full=queue_full err={\"ok\":true,\"shown\":true,\"interrupted\":true,\"id\":4,\"replaced\":\"普通A\"} current=故障E pending=1"
+    },
+    {
+      "name": "shouldInterrupt-predicate",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "conclusion-duration-within-20pct",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "conclusion-queue-within-20pct",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "conclusion-error-interrupt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "timer-zero-residual",
+      "ok": true,
+      "detail": "0/12000"
+    },
+    {
+      "name": "animation-has-skip-residual",
+      "ok": true,
+      "detail": "935/12000 rate=0.077917"
+    },
+    {
+      "name": "ranking-picks-timer",
+      "ok": true,
+      "detail": "timer-at-show:1>animation-end:2"
+    },
+    {
+      "name": "timer-lower-complexity",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "pass": true
+}
