@@ -1,0 +1,311 @@
+{
+  "generatedFor": "uidreczz28gbvYEC6gS / quota 消息保留与清理",
+  "now": "2026-12-03T12:00:00.000Z",
+  "seed": 20261203,
+  "scenario": {
+    "horizonDays": 180,
+    "corpusMessages": 4666,
+    "viewEvents": 2000,
+    "scenarioFrequencyPerWeek": 4,
+    "retentionDays": 30,
+    "recentWindowMessages": 769
+  },
+  "conclusions": {
+    "cap": {
+      "number": 0.1,
+      "unit": "占设备可用空间的比例",
+      "method": "capBytes = floor(availableBytes * ratio)，ratio 默认 0.10，可按设备档位覆盖；不再使用固定字节上限。",
+      "toleranceNote": "比例取值 0.10 与仓库 quota.createQuota 的 reserve 默认 0.1 同口径；按可用空间线性缩放，任何比例取值的结论都由同一公式复现。",
+      "devices": [
+        {
+          "tier": "small",
+          "label": "32GB 小存储设备",
+          "availableBytes": 4000000000,
+          "capRatio": 0.1,
+          "capBytes": 400000000
+        },
+        {
+          "tier": "mid",
+          "label": "128GB 主流设备",
+          "availableBytes": 48000000000,
+          "capRatio": 0.1,
+          "capBytes": 4800000000
+        },
+        {
+          "tier": "large",
+          "label": "256GB 大存储设备",
+          "availableBytes": 120000000000,
+          "capRatio": 0.1,
+          "capBytes": 12000000000
+        }
+      ]
+    },
+    "caliber": {
+      "scope": [
+        "bodyBytes 消息正文",
+        "attachmentBytes 附件",
+        "indexBytes 索引文件",
+        "tempBytes 临时文件（缩略图/缓存）",
+        "metaBytes 行与墓碑元数据"
+      ],
+      "indexAnchorRatio": 0.3,
+      "additiveMultiplier": 1.3,
+      "shareOfTotalMultiplier": 1.4285714285714286,
+      "corpusContentBytes": 2869679536,
+      "corpusFullBytes": 3876965662,
+      "corpusMeasuredMultiplier": 1.351,
+      "recentWindow": {
+        "oldCaliberBytes": 517514078,
+        "fullCaliberBytes": 698098107,
+        "hiddenByIndexAndTempBytes": 180584029,
+        "measuredMultiplier": 1.349,
+        "triggerEarlierFraction": 0.259,
+        "capBytes": 400000000,
+        "oldCaliberWouldTrigger": true,
+        "fullCaliberTriggers": true,
+        "planRetainedBytes": 396111161,
+        "capacityEvictedCount": 26,
+        "expiredCount": 0
+      }
+    },
+    "atomicity": {
+      "scheme": "每条清理用 cleaning 标记位做三阶段状态机：marked → attachments_deleted → finalized（正文删除并写 cleaned 墓碑、清标记）；启动时 recoverCleanup 扫描残留标记幂等收尾。",
+      "markerField": "record.cleaning === true（同时 state=\"cleaning\"）",
+      "userFacingState": "cleaned 墓碑由 viewStateFor 判定为「该消息已清理」占位，不再打开空白。",
+      "crashSelfCheck": {
+        "scenarios": [
+          {
+            "crashPhase": "marked",
+            "firstVictim": "c3",
+            "recovered": [
+              "c3"
+            ]
+          },
+          {
+            "crashPhase": "attachments_deleted",
+            "firstVictim": "c3",
+            "recovered": [
+              "c3"
+            ]
+          }
+        ],
+        "recoveredTotal": 2,
+        "residualMarkers": 0,
+        "inconsistentActive": 0,
+        "pass": true
+      }
+    }
+  },
+  "retentionPolicy": {
+    "frequencyLadder": [
+      {
+        "minViewsPerWeek": 14,
+        "retentionDays": 90
+      },
+      {
+        "minViewsPerWeek": 7,
+        "retentionDays": 60
+      },
+      {
+        "minViewsPerWeek": 3,
+        "retentionDays": 30
+      },
+      {
+        "minViewsPerWeek": 1,
+        "retentionDays": 14
+      },
+      {
+        "minViewsPerWeek": 0,
+        "retentionDays": 7
+      }
+    ],
+    "typeWeights": {
+      "text": 1,
+      "voice": 0.8,
+      "file": 0.6,
+      "other": 0.5,
+      "image": 0.35,
+      "video": 0.2
+    },
+    "windowPlan": {
+      "retentionDays": 30,
+      "capBytes": 400000000,
+      "beforeBytes": 698098107,
+      "afterBytes": 396111161,
+      "capSlackBytes": 3888839,
+      "expiredCount": 0,
+      "capacityEvictedCount": 26,
+      "keptByType": {
+        "file": 57,
+        "text": 521,
+        "image": 156,
+        "video": 9
+      },
+      "windowByType": {
+        "file": 57,
+        "text": 521,
+        "image": 156,
+        "video": 35
+      },
+      "deletedByType": {
+        "video": 26
+      },
+      "textKept": 521,
+      "textTotal": 521,
+      "fingerprint": "726cc785"
+    }
+  },
+  "architectureComparison": [
+    {
+      "device": "small",
+      "label": "32GB 小存储设备",
+      "capBytes": 400000000,
+      "modes": [
+        {
+          "id": "full-local-db",
+          "name": "全部存本地数据库",
+          "recordCount": 4666,
+          "localBytes": 3876965662,
+          "localHuman": "3.6 GiB",
+          "capBytes": 400000000,
+          "capUtilization": 969.2,
+          "fitsCap": false,
+          "offlineRate": 1,
+          "offlinePercent": "100.0%",
+          "offlineViews": 2000,
+          "totalViews": 2000
+        },
+        {
+          "id": "recent-local-server",
+          "name": "本地最近一段 + 更早服务端拉取",
+          "recordCount": 769,
+          "localBytes": 698098107,
+          "localHuman": "666 MiB",
+          "capBytes": 400000000,
+          "capUtilization": 174.5,
+          "fitsCap": false,
+          "offlineRate": 0.856,
+          "offlinePercent": "85.6%",
+          "offlineViews": 1712,
+          "totalViews": 2000
+        }
+      ],
+      "chosen": "recent-local-server",
+      "ranked": [
+        "recent-local-server",
+        "full-local-db"
+      ],
+      "rule": "先按比例上限做硬约束筛选；可行方案按离线可用率降序、本地占用升序；都超容时按超容倍数升序。"
+    },
+    {
+      "device": "mid",
+      "label": "128GB 主流设备",
+      "capBytes": 4800000000,
+      "modes": [
+        {
+          "id": "full-local-db",
+          "name": "全部存本地数据库",
+          "recordCount": 4666,
+          "localBytes": 3876965662,
+          "localHuman": "3.6 GiB",
+          "capBytes": 4800000000,
+          "capUtilization": 80.8,
+          "fitsCap": true,
+          "offlineRate": 1,
+          "offlinePercent": "100.0%",
+          "offlineViews": 2000,
+          "totalViews": 2000
+        },
+        {
+          "id": "recent-local-server",
+          "name": "本地最近一段 + 更早服务端拉取",
+          "recordCount": 769,
+          "localBytes": 698098107,
+          "localHuman": "666 MiB",
+          "capBytes": 4800000000,
+          "capUtilization": 14.5,
+          "fitsCap": true,
+          "offlineRate": 0.856,
+          "offlinePercent": "85.6%",
+          "offlineViews": 1712,
+          "totalViews": 2000
+        }
+      ],
+      "chosen": "full-local-db",
+      "ranked": [
+        "full-local-db",
+        "recent-local-server"
+      ],
+      "rule": "先按比例上限做硬约束筛选；可行方案按离线可用率降序、本地占用升序；都超容时按超容倍数升序。"
+    },
+    {
+      "device": "large",
+      "label": "256GB 大存储设备",
+      "capBytes": 12000000000,
+      "modes": [
+        {
+          "id": "full-local-db",
+          "name": "全部存本地数据库",
+          "recordCount": 4666,
+          "localBytes": 3876965662,
+          "localHuman": "3.6 GiB",
+          "capBytes": 12000000000,
+          "capUtilization": 32.3,
+          "fitsCap": true,
+          "offlineRate": 1,
+          "offlinePercent": "100.0%",
+          "offlineViews": 2000,
+          "totalViews": 2000
+        },
+        {
+          "id": "recent-local-server",
+          "name": "本地最近一段 + 更早服务端拉取",
+          "recordCount": 769,
+          "localBytes": 698098107,
+          "localHuman": "666 MiB",
+          "capBytes": 12000000000,
+          "capUtilization": 5.8,
+          "fitsCap": true,
+          "offlineRate": 0.856,
+          "offlinePercent": "85.6%",
+          "offlineViews": 1712,
+          "totalViews": 2000
+        }
+      ],
+      "chosen": "full-local-db",
+      "ranked": [
+        "full-local-db",
+        "recent-local-server"
+      ],
+      "rule": "先按比例上限做硬约束筛选；可行方案按离线可用率降序、本地占用升序；都超容时按超容倍数升序。"
+    }
+  ],
+  "primaryDecision": {
+    "device": "small",
+    "rule": "先按比例上限做硬约束筛选；可行方案按离线可用率降序、本地占用升序；都超容时按超容倍数升序。",
+    "ranked": [
+      {
+        "id": "recent-local-server",
+        "localBytes": 698098107,
+        "offlineRate": 0.856,
+        "fitsCap": false
+      },
+      {
+        "id": "full-local-db",
+        "localBytes": 3876965662,
+        "offlineRate": 1,
+        "fitsCap": false
+      }
+    ],
+    "chosen": "recent-local-server"
+  },
+  "selfChecks": {
+    "planTwiceIdentical": true,
+    "shuffledInputSameSet": true,
+    "doubleCleanupSameRetainedSet": true,
+    "cleanupMatchesPlan": true,
+    "crashRecovery": true,
+    "capFormulaExact": true,
+    "allPass": true
+  }
+}
