@@ -1,0 +1,271 @@
+{
+  "seed": 42,
+  "events": 1200,
+  "trainEvents": 720,
+  "testEvents": 480,
+  "calibration": {
+    "visibleImageFormula": 3.78,
+    "visibleTextFormula": 5.78,
+    "timeouts": {
+      "chat": 621,
+      "moments": 1401,
+      "sms": 2349,
+      "email": 3769,
+      "notes": 860,
+      "weibo": 1858,
+      "copy": 300,
+      "slack": 1168
+    },
+    "degradationAgreement": 1
+  },
+  "reference": {
+    "visibleImageFormula": 3.8,
+    "visibleTextFormula": 5.8
+  },
+  "effect": {
+    "policy": {
+      "success": 2294,
+      "degradedSuccess": 1305,
+      "timeout": 505,
+      "hidden": 0,
+      "successRate": 0.82
+    },
+    "baseline": {
+      "success": 1911,
+      "hardFail": 660,
+      "pendingForever": 228,
+      "successRate": 0.68
+    }
+  },
+  "presentation": {
+    "ranked": [
+      {
+        "name": "frequency-fold",
+        "costMs": 600,
+        "reachRate": 0.93,
+        "items": 5,
+        "score": 0.04764705882352949
+      },
+      {
+        "name": "all",
+        "costMs": 680,
+        "reachRate": 1,
+        "items": 8,
+        "score": 0
+      }
+    ],
+    "winner": "frequency-fold"
+  },
+  "checks": [
+    {
+      "metric": "installRate:chat",
+      "calib": 0.946,
+      "reference": 0.948,
+      "pass": true
+    },
+    {
+      "metric": "installRate:moments",
+      "calib": 0.872,
+      "reference": 0.874,
+      "pass": true
+    },
+    {
+      "metric": "installRate:sms",
+      "calib": 1,
+      "reference": 1,
+      "pass": true
+    },
+    {
+      "metric": "installRate:email",
+      "calib": 0.569,
+      "reference": 0.564,
+      "pass": true
+    },
+    {
+      "metric": "installRate:notes",
+      "calib": 0.696,
+      "reference": 0.698,
+      "pass": true
+    },
+    {
+      "metric": "installRate:weibo",
+      "calib": 0.293,
+      "reference": 0.309,
+      "pass": true
+    },
+    {
+      "metric": "installRate:copy",
+      "calib": 1,
+      "reference": 1,
+      "pass": true
+    },
+    {
+      "metric": "installRate:slack",
+      "calib": 0.401,
+      "reference": 0.407,
+      "pass": true
+    },
+    {
+      "metric": "visible:image(train-vs-full)",
+      "calib": 3.78,
+      "reference": 3.8,
+      "pass": true
+    },
+    {
+      "metric": "visible:text(train-vs-full)",
+      "calib": 5.78,
+      "reference": 5.8,
+      "pass": true
+    },
+    {
+      "metric": "visible:image(实测-vs-式子)",
+      "calib": 3.83,
+      "reference": 3.8,
+      "pass": true
+    },
+    {
+      "metric": "visible:text(实测-vs-式子)",
+      "calib": 5.83,
+      "reference": 5.8,
+      "pass": true
+    },
+    {
+      "metric": "timeout:chat",
+      "calib": 621,
+      "reference": 626,
+      "samplesTrain": 618,
+      "pass": true
+    },
+    {
+      "metric": "timeout:moments",
+      "calib": 1401,
+      "reference": 1388,
+      "samplesTrain": 551,
+      "pass": true
+    },
+    {
+      "metric": "timeout:sms",
+      "calib": 2349,
+      "reference": 2310,
+      "samplesTrain": 180,
+      "pass": true
+    },
+    {
+      "metric": "timeout:email",
+      "calib": 3769,
+      "reference": 3900,
+      "samplesTrain": 365,
+      "pass": true
+    },
+    {
+      "metric": "timeout:notes",
+      "calib": 860,
+      "reference": 888,
+      "samplesTrain": 479,
+      "pass": true
+    },
+    {
+      "metric": "timeout:weibo",
+      "calib": 1858,
+      "reference": 1872,
+      "samplesTrain": 170,
+      "pass": true
+    },
+    {
+      "metric": "timeout:copy",
+      "calib": 300,
+      "reference": 300,
+      "samplesTrain": 213,
+      "pass": true
+    },
+    {
+      "metric": "timeout:slack",
+      "calib": 1168,
+      "reference": 1132,
+      "samplesTrain": 247,
+      "pass": true
+    },
+    {
+      "metric": "degrade:chat",
+      "observed": "image",
+      "calib": "image",
+      "reference": "image",
+      "imgCalls": 477,
+      "imgRet": 477,
+      "imgDelivered": 431,
+      "pass": true
+    },
+    {
+      "metric": "degrade:moments",
+      "observed": "image",
+      "calib": "image",
+      "reference": "image",
+      "imgCalls": 436,
+      "imgRet": 436,
+      "imgDelivered": 381,
+      "pass": true
+    },
+    {
+      "metric": "degrade:sms",
+      "observed": "text",
+      "calib": "text+link",
+      "reference": "text+link",
+      "imgCalls": 503,
+      "imgRet": 0,
+      "imgDelivered": 0,
+      "pass": true
+    },
+    {
+      "metric": "degrade:email",
+      "observed": "image",
+      "calib": "image",
+      "reference": "image",
+      "imgCalls": 292,
+      "imgRet": 292,
+      "imgDelivered": 262,
+      "pass": true
+    },
+    {
+      "metric": "degrade:notes",
+      "observed": "image",
+      "calib": "image",
+      "reference": "image",
+      "imgCalls": 344,
+      "imgRet": 344,
+      "imgDelivered": 327,
+      "pass": true
+    },
+    {
+      "metric": "degrade:weibo",
+      "observed": "image",
+      "calib": "image",
+      "reference": "image",
+      "imgCalls": 147,
+      "imgRet": 147,
+      "imgDelivered": 116,
+      "pass": true
+    },
+    {
+      "metric": "degrade:copy",
+      "observed": "text",
+      "calib": "text+link",
+      "reference": "text+link",
+      "imgCalls": 503,
+      "imgRet": 0,
+      "imgDelivered": 0,
+      "pass": true
+    },
+    {
+      "metric": "degrade:slack",
+      "observed": "image",
+      "calib": "image",
+      "reference": "image",
+      "imgCalls": 206,
+      "imgRet": 206,
+      "imgDelivered": 176,
+      "pass": true
+    }
+  ],
+  "allChecksPass": true,
+  "replayStable": true
+}
