@@ -1,0 +1,130 @@
+{
+  "seed": 42,
+  "n": 2000,
+  "ratio": 0.6,
+  "split": {
+    "train": 1200,
+    "test": 800
+  },
+  "window": {
+    "rule": "move-away P25, rounded to 50ms",
+    "full": {
+      "referenceMs": 752,
+      "windowMs": 750
+    },
+    "train": {
+      "referenceMs": 765,
+      "windowMs": 750
+    },
+    "test": {
+      "referenceMs": 725,
+      "windowMs": 700
+    },
+    "chosenWindowMs": 750,
+    "trainErr": 0.016702770736106935,
+    "testErr": 0.03648615016929859
+  },
+  "returnState": {
+    "chosenState": "returned",
+    "chosenAutoResumeFalseRate": 0,
+    "counterexampleFalseRate": {
+      "full": 0.3975,
+      "train": 0.38916666666666666,
+      "test": 0.41,
+      "trainErr": 0.02096436058700216,
+      "testErr": 0.031446540880503034
+    }
+  },
+  "resumeMode": {
+    "mode": "explicit_button",
+    "stepsPerSession": {
+      "full": 0.445,
+      "train": 0.4425,
+      "test": 0.44875
+    },
+    "trainErr": 0.005617977528089893,
+    "testErr": 0.008426966292134776,
+    "maxStepsPerSession": 1
+  },
+  "compare": {
+    "auto": {
+      "policy": "auto-resume",
+      "sessions": 2000,
+      "falseSessionRate": 0.3975,
+      "falseRedirectsPerSession": 2.7825,
+      "stepsPerSession": 0
+    },
+    "pause": {
+      "policy": "pause-manual",
+      "sessions": 2000,
+      "falseSessionRate": 0,
+      "falseRedirectsPerSession": 0,
+      "stepsPerSession": 0.445
+    },
+    "winner": "pause-manual",
+    "rankOrder": [
+      "pause-manual",
+      "auto-resume"
+    ],
+    "test": {
+      "auto": {
+        "policy": "auto-resume",
+        "sessions": 800,
+        "falseSessionRate": 0.41,
+        "falseRedirectsPerSession": 2.87,
+        "stepsPerSession": 0
+      },
+      "pause": {
+        "policy": "pause-manual",
+        "sessions": 800,
+        "falseSessionRate": 0,
+        "falseRedirectsPerSession": 0,
+        "stepsPerSession": 0.44875
+      },
+      "winner": "pause-manual"
+    },
+    "testRankOrder": [
+      "pause-manual",
+      "auto-resume"
+    ]
+  },
+  "sweep": [
+    {
+      "windowMs": 100,
+      "dupRedirectsPerSession": 0.425,
+      "sameCodeRescanBlockedRate": 0
+    },
+    {
+      "windowMs": 200,
+      "dupRedirectsPerSession": 0.098,
+      "sameCodeRescanBlockedRate": 0
+    },
+    {
+      "windowMs": 300,
+      "dupRedirectsPerSession": 0.015,
+      "sameCodeRescanBlockedRate": 0
+    },
+    {
+      "windowMs": 500,
+      "dupRedirectsPerSession": 0.002,
+      "sameCodeRescanBlockedRate": 0
+    },
+    {
+      "windowMs": 750,
+      "dupRedirectsPerSession": 0,
+      "sameCodeRescanBlockedRate": 0.03594771241830065
+    },
+    {
+      "windowMs": 1500,
+      "dupRedirectsPerSession": 0,
+      "sameCodeRescanBlockedRate": 0.6862745098039216
+    },
+    {
+      "windowMs": 3000,
+      "dupRedirectsPerSession": 0,
+      "sameCodeRescanBlockedRate": 0.9967320261437909
+    }
+  ],
+  "replayConsistent": true,
+  "ok": true
+}
