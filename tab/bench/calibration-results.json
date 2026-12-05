@@ -1,0 +1,211 @@
+{
+  "meta": {
+    "scenario": "tab-lifecycle-keepalive-cache",
+    "generatedAt": "2026-12-05T18:03:37.896Z",
+    "seed": 20261206,
+    "tolerance": 0.2,
+    "sessions": 420,
+    "switchCount": 1899,
+    "tabCount": 10
+  },
+  "keepAlive": {
+    "trainDwellPages": 3.5357142857142856,
+    "testDwellPages": 3.6726190476190474,
+    "fullDwellPages": 3.5904761904761906,
+    "trainKeepAlive": 4,
+    "chosenKeepAlive": 4,
+    "byPressure": {
+      "low": 6,
+      "medium": 4,
+      "high": 3,
+      "critical": 1
+    },
+    "hitRateCurve": [
+      {
+        "capacity": 1,
+        "hitRate": 0.026856240126382307
+      },
+      {
+        "capacity": 2,
+        "hitRate": 0.239073196419168
+      },
+      {
+        "capacity": 3,
+        "hitRate": 0.39863085834649814
+      },
+      {
+        "capacity": 4,
+        "hitRate": 0.4907846234860453
+      },
+      {
+        "capacity": 5,
+        "hitRate": 0.5713533438651922
+      },
+      {
+        "capacity": 6,
+        "hitRate": 0.6550816219062665
+      },
+      {
+        "capacity": 7,
+        "hitRate": 0.7367035281727224
+      },
+      {
+        "capacity": 8,
+        "hitRate": 0.8214849921011058
+      }
+    ],
+    "fixed2": {
+      "capacity": 2,
+      "hitRate": 0.239073196419168,
+      "memory": {
+        "pages": 2,
+        "pageBytes": 6291456,
+        "bytes": 12582912
+      }
+    },
+    "chosen": {
+      "capacity": 4,
+      "hitRate": 0.4907846234860453,
+      "memory": {
+        "pages": 4,
+        "pageBytes": 6291456,
+        "bytes": 25165824
+      }
+    },
+    "unlimited": {
+      "capacity": 10,
+      "hitRate": 0.995260663507109,
+      "memory": {
+        "pages": 10,
+        "pageBytes": 6291456,
+        "bytes": 62914560
+      }
+    },
+    "windowed": {
+      "windowSize": 5,
+      "dwellPages": 4.737924865831842
+    }
+  },
+  "state": {
+    "fields": [
+      "filters",
+      "scrollTop",
+      "loadedPages"
+    ],
+    "bytes": 67,
+    "roundTripOk": true,
+    "instanceIndependent": true,
+    "flashFramesBeforeRender": 0,
+    "flashFramesAfterRender": 1,
+    "lateRestoreReason": "after_first_render"
+  },
+  "cache": {
+    "key": "/api/list?{\"page\":2,\"sort\":\"new\",\"status\":\"open\"}",
+    "keyReordered": "/api/list?{\"page\":2,\"sort\":\"new\",\"status\":\"open\"}",
+    "keyIndependentOfPage": true,
+    "legacyPageKeyCollides": true
+  },
+  "restoreModes": {
+    "ranked": [
+      {
+        "mode": "local",
+        "latency": {
+          "writeMs": 4.00268,
+          "readMs": 8.00268,
+          "bytes": 67
+        },
+        "restoreMs": 12.00536,
+        "survival": 1,
+        "score": 1
+      },
+      {
+        "mode": "memory",
+        "latency": {
+          "writeMs": 0.100134,
+          "readMs": 0.100134,
+          "bytes": 67
+        },
+        "restoreMs": 0.200268,
+        "survival": 0.9,
+        "score": 0.11668154890815434
+      }
+    ],
+    "chosen": "local",
+    "stateBytes": 67,
+    "killRate": 0.1
+  },
+  "replay": {
+    "runs": 2,
+    "stable": true,
+    "fingerprint": "{\"visible\":4,\"alive\":[0,5,7,6,4],\"states\":[[0,{\"v\":1,\"filters\":{"
+  },
+  "checks": [
+    {
+      "metric": "keepAlive:dwellPages",
+      "calib": 3.5357142857142856,
+      "reference": 3.5904761904761906,
+      "pass": true,
+      "unit": "页"
+    },
+    {
+      "metric": "keepAlive:count",
+      "calib": 4,
+      "reference": 4,
+      "pass": true,
+      "unit": "页"
+    },
+    {
+      "metric": "keepAlive:testDwell",
+      "calib": 3.6726190476190474,
+      "reference": 3.5904761904761906,
+      "pass": true,
+      "unit": "页"
+    },
+    {
+      "metric": "state:fieldsCount",
+      "calib": 3,
+      "reference": 3,
+      "pass": true,
+      "unit": "个字段"
+    },
+    {
+      "metric": "state:filters",
+      "calib": true,
+      "reference": true,
+      "pass": true
+    },
+    {
+      "metric": "state:scrollTop",
+      "calib": true,
+      "reference": true,
+      "pass": true
+    },
+    {
+      "metric": "state:loadedPages",
+      "calib": true,
+      "reference": true,
+      "pass": true
+    },
+    {
+      "metric": "cache:keyIndependentOfPage",
+      "calib": 1,
+      "reference": 1,
+      "pass": true,
+      "unit": "布尔"
+    },
+    {
+      "metric": "cache:pageKeyCollides",
+      "calib": 1,
+      "reference": 1,
+      "pass": true,
+      "unit": "布尔"
+    },
+    {
+      "metric": "cache:keyOrderStable",
+      "calib": 1,
+      "reference": 1,
+      "pass": true,
+      "unit": "布尔"
+    }
+  ]
+}
