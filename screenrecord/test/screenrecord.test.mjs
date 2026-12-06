@@ -44,3 +44,129 @@ test('与敏感区重叠要遮', () => {
 test('不重叠不遮', () => {
   assert.equal(shouldMask({ x: 0, y: 0, width: 10, height: 10 }, { sensitive: [{ x: 500, y: 500, width: 100, height: 100 }] }), false);
 });
+
+import {
+  createRecorder, captureScope, shouldNotify, markNotified,
+  storagePath, exportTo, planCleanup, retentionTradeoff,
+} from '../src/screenrecord.mjs';
+
+test('前台可以开始', () => {
+  const r = createRecorder();
+  assert.equal(r.start().ok, true);
+});
+test('切后台显式停采集', () => {
+  const r = createRecorder();
+  r.start();
+  const e = r.onAppState('background');
+  assert.equal(e.reason, 'background');
+  assert.equal(r.state.capturing, false);
+});
+test('停掉后不变量满足：后台不采集', () => {
+  const r = createRecorder();
+  r.start();
+  r.onAppState('background');
+  assert.equal(r.state.capturing && !r.state.foreground, false);
+});
+test('后台不能开始', () => {
+  const r = createRecorder();
+  r.onAppState('background');
+  assert.equal(r.start().reason, 'not_foreground');
+});
+test('回前台不自动恢复', () => {
+  const r = createRecorder();
+  r.start();
+  r.onAppState('background');
+  r.onAppState('foreground');
+  assert.equal(r.state.capturing, false);
+});
+test('杀进程也停', () => {
+  const r = createRecorder();
+  r.start();
+  const e = r.onTerminate();
+  assert.equal(e.reason, 'terminate');
+  assert.equal(r.state.capturing, false);
+});
+test('重复开始被拒', () => {
+  const r = createRecorder();
+  r.start();
+  assert.equal(r.start().reason, 'already_recording');
+});
+test('重复停止被拒', () => {
+  const r = createRecorder();
+  assert.equal(r.stop().reason, 'not_recording');
+});
+test('新系统只录应用画面', () => {
+  assert.equal(captureScope({ sdk: 34 }).scope, 'app');
+});
+test('边界：33 仍退回全屏', () => {
+  assert.equal(captureScope({ sdk: 33 }).fallback, true);
+});
+test('老系统退回全屏并告知', () => {
+  const s = captureScope({ sdk: 28 });
+  assert.equal(s.scope, 'screen');
+  assert.equal(s.fallback, true);
+  assert.equal(s.notice, true);
+  assert.ok(s.message.includes('整个屏幕'));
+});
+test('新系统无需告知', () => {
+  assert.equal(captureScope({ sdk: 34 }).notice, false);
+});
+test('退回说明只弹一次', () => {
+  const s = captureScope({ sdk: 28 });
+  assert.equal(shouldNotify({}, s), true);
+  assert.equal(shouldNotify(markNotified({}, s), s), false);
+});
+test('升级到支持后不再弹', () => {
+  const old = captureScope({ sdk: 28 });
+  const state = markNotified({}, old);
+  assert.equal(shouldNotify(state, captureScope({ sdk: 34 })), false);
+  const back = captureScope({ sdk: 28 });
+  assert.equal(shouldNotify(state, back), false);
+});
+test('录像默认存私有目录', () => {
+  const r = storagePath('a.mp4');
+  assert.equal(r.private, true);
+  assert.equal(r.survivesUninstall, false);
+});
+test('显式给公共目录才写公共目录', () => {
+  const r = storagePath('a.mp4', { publicDir: '/sdcard/DCIM' });
+  assert.equal(r.survivesUninstall, true);
+});
+test('导出复制不删源', () => {
+  const e = exportTo({ name: 'a.mp4', path: 'files/recordings/a.mp4' }, { publicDir: '/sdcard/DCIM' });
+  assert.equal(e.ok, true);
+  assert.equal(e.removeSource, false);
+});
+test('无公共目录导出失败', () => {
+  const e = exportTo({ name: 'a.mp4', path: 'x' }, {});
+  assert.equal(e.ok, false);
+  assert.equal(e.reason, 'no_public_dir');
+  assert.equal(e.to, null);
+});
+test('过期文件被清理', () => {
+  const files = [
+    { name: 'old', createdAt: 0, size: 10 },
+    { name: 'new', createdAt: 500, size: 10 },
+  ];
+  const p = planCleanup(files, { now: 550, retainMs: 100 });
+  assert.deepEqual(p.remove.map((r) => r.name), ['old']);
+});
+test('无过期文件都保留', () => {
+  const p = planCleanup([{ name: 'a', createdAt: 900, size: 1 }], { now: 1000, retainMs: 7 * 86400000 });
+  assert.equal(p.kept.length, 1);
+});
+test('超大小上限删最旧的', () => {
+  const files = [
+    { name: 'a', createdAt: 0, size: 100 },
+    { name: 'b', createdAt: 1, size: 100 },
+  ];
+  const p = planCleanup(files, { now: 10, retainMs: Infinity, maxBytes: 100 });
+  assert.equal(p.remove[0].name, 'a');
+  assert.equal(p.remove[0].reason, 'over_size');
+  assert.equal(p.keptBytes, 100);
+});
+test('保留时长 0 从严', () => {
+  const t = retentionTradeoff(0);
+  assert.equal(t.level, 'strict');
+  assert.equal(t.keepsHistory, false);
+});
