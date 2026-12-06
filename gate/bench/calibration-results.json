@@ -1,0 +1,263 @@
+{
+  "seed": 20261207,
+  "n": 4000,
+  "ratio": 0.6,
+  "split": {
+    "train": 2400,
+    "test": 1600
+  },
+  "activeDecision": {
+    "rule": "whitelist → active; else offForMs < vendor grace; FGS only holds on vendors where fgsHolds",
+    "graceTruth": {
+      "xiaomi": 299814.7952822241,
+      "samsung": 481832.5485436893,
+      "vivo": 240591.43676222596,
+      "huawei": 179813.17639902676,
+      "oppo": 240953.9525423729,
+      "stock": 899735.7929292929
+    },
+    "estimated": {
+      "train": {
+        "xiaomi": 303452.5444717767,
+        "vivo": 243621.24931651665,
+        "samsung": 489359.6474649325,
+        "huawei": 180120.71023009013,
+        "oppo": 246607.11285208014,
+        "stock": 896696.5040015357
+      },
+      "test": {
+        "stock": 860026.1078309048,
+        "vivo": 235544.15889962256,
+        "xiaomi": 293701.00853488356,
+        "huawei": 175309.47340996773,
+        "oppo": 239491.5652136475,
+        "samsung": 529579.2049091731
+      },
+      "full": {
+        "xiaomi": 294509.9678848936,
+        "vivo": 240255.65955905936,
+        "samsung": 493083.81832888466,
+        "huawei": 179504.2444718865,
+        "oppo": 242400.2347379335,
+        "stock": 896696.5040015357
+      }
+    },
+    "maxErr": 0.09909387921134685,
+    "errs": {
+      "xiaomi": {
+        "train": 0.012133321126224951,
+        "test": 0.020391878064541284,
+        "full": 0.017693681168525745
+      },
+      "samsung": {
+        "train": 0.015621814972843644,
+        "test": 0.09909387921134685,
+        "full": 0.023350995733272192
+      },
+      "vivo": {
+        "train": 0.012593185339696963,
+        "test": 0.020978626382249715,
+        "full": 0.0013956323952561977
+      },
+      "huawei": {
+        "train": 0.0017102964155469504,
+        "test": 0.02504656821736347,
+        "full": 0.0017180716859965907
+      },
+      "oppo": {
+        "train": 0.02346157948462421,
+        "test": 0.006069156838040363,
+        "full": 0.006002317788525463
+      },
+      "stock": {
+        "train": 0.003377979348650886,
+        "test": 0.04413482870243972,
+        "full": 0.003377979348650886
+      }
+    },
+    "withinTolerance": true
+  },
+  "whitelistGuidance": {
+    "rule": "guide at first enable only, never at gate failure",
+    "coverage": {
+      "train": 0.6101382488479262,
+      "test": 0.601813110181311,
+      "full": 0.6129300776914539
+    },
+    "items": {
+      "train": {
+        "need": 2170,
+        "covered": 1324,
+        "rate": 0.6101382488479262
+      },
+      "test": {
+        "need": 1434,
+        "covered": 863,
+        "rate": 0.601813110181311
+      },
+      "full": {
+        "need": 3604,
+        "covered": 2209,
+        "rate": 0.6129300776914539
+      }
+    },
+    "err": {
+      "train": 0.004554889611622358,
+      "test": 0.018137415530355378
+    },
+    "maxErr": 0.018137415530355378,
+    "withinTolerance": true,
+    "counterexampleAtFailure": {
+      "train": 0,
+      "test": 0,
+      "full": 0
+    },
+    "optIn": {
+      "xiaomi": 0.62,
+      "huawei": 0.58,
+      "oppo": 0.55,
+      "vivo": 0.6,
+      "samsung": 0.7,
+      "stock": 0.8
+    }
+  },
+  "degradeBoundary": {
+    "rule": "card if sector writable && SE authorized; else QR",
+    "seTruth": {
+      "xiaomi": 0.7725358045492839,
+      "samsung": 0.8179611650485437,
+      "vivo": 0.7571669477234402,
+      "huawei": 0.7116788321167883,
+      "oppo": 0.7220338983050848,
+      "stock": 0.8585858585858586
+    },
+    "estimated": {
+      "train": {
+        "xiaomi": 0.7772988505747126,
+        "samsung": 0.8129770992366412,
+        "vivo": 0.7692307692307693,
+        "huawei": 0.6700404858299596,
+        "oppo": 0.6977401129943502,
+        "stock": 0.8565217391304348
+      },
+      "test": {
+        "stock": 0.8614457831325302,
+        "vivo": 0.7379912663755459,
+        "xiaomi": 0.7657841140529531,
+        "samsung": 0.8266666666666667,
+        "huawei": 0.774390243902439,
+        "oppo": 0.7584745762711864
+      },
+      "full": {
+        "xiaomi": 0.7725358045492839,
+        "samsung": 0.8179611650485437,
+        "vivo": 0.7571669477234402,
+        "huawei": 0.7116788321167883,
+        "oppo": 0.7220338983050848,
+        "stock": 0.8585858585858586
+      }
+    },
+    "maxErr": 0.08811757348342723,
+    "errs": {
+      "xiaomi": {
+        "train": 0.0061654696097969575,
+        "test": 0.00873964734912182,
+        "full": 0
+      },
+      "samsung": {
+        "train": 0.006093279271524684,
+        "test": 0.010642927794263136,
+        "full": 0
+      },
+      "vivo": {
+        "train": 0.015932842213465824,
+        "test": 0.025325565789089757,
+        "full": 0
+      },
+      "huawei": {
+        "train": 0.05850721478251831,
+        "test": 0.08811757348342723,
+        "full": 0
+      },
+      "oppo": {
+        "train": 0.03364632237871688,
+        "test": 0.05046948356807501,
+        "full": 0
+      },
+      "stock": {
+        "train": 0.0024040920716111676,
+        "test": 0.0033309709425939937,
+        "full": 0
+      }
+    },
+    "withinTolerance": true
+  },
+  "routes": {
+    "rows": [
+      {
+        "route": "card",
+        "coverage": 0.403,
+        "covered": 1612,
+        "ms": 1200
+      },
+      {
+        "route": "qr",
+        "coverage": 1,
+        "covered": 4000,
+        "ms": 4200
+      },
+      {
+        "route": "hybrid",
+        "coverage": 1,
+        "covered": 4000,
+        "ms": 2991
+      }
+    ],
+    "chosen": "hybrid",
+    "minCoverage": 0.9,
+    "cardOnly": {
+      "route": "card",
+      "coverage": 0.403,
+      "covered": 1612,
+      "ms": 1200
+    },
+    "qrOnly": {
+      "route": "qr",
+      "coverage": 1,
+      "covered": 4000,
+      "ms": 4200
+    }
+  },
+  "guidanceOnlyCounterexample": {
+    "noSeDevices": 946,
+    "failRate": 0.2365
+  },
+  "evaluation": {
+    "full": {
+      "n": 4000,
+      "cardDirect": 1622,
+      "qr": 2378,
+      "none": 0,
+      "activeRate": 0.52125
+    },
+    "train": {
+      "n": 2400,
+      "cardDirect": 972,
+      "qr": 1428,
+      "none": 0,
+      "activeRate": 0.5266666666666666
+    },
+    "test": {
+      "n": 1600,
+      "cardDirect": 650,
+      "qr": 950,
+      "none": 0,
+      "activeRate": 0.513125
+    }
+  },
+  "replay": {
+    "sameCardTwiceStable": true,
+    "traceStable": true
+  },
+  "ok": true
+}

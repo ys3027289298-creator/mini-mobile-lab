@@ -25,6 +25,9 @@ export function createOfflineQueue({ now = () => Date.now(), max = 100 } = {}) {
     },
     size() { return items.length; },
     peek() { return items[0] ?? null; },
+    // 取队首 n 条看，不出队：批量上报时先取一批，确认成功后再 drop
+    select(n) { return items.slice(0, Math.max(0, n)); },
+    drop(n) { items.splice(0, Math.max(0, Math.min(n, items.length))); return items.length; },
   };
 }
 
