@@ -1,0 +1,56 @@
+{
+  "seed": 42,
+  "n": 2000,
+  "ratio": 0.6,
+  "split": {
+    "train": 1200,
+    "test": 800
+  },
+  "keep": {
+    "rule": "flag ∨ duration ∨ confidence(≥0.6)；只有 short ∧ low ∧ unflagged 才丢",
+    "minFrames": 10,
+    "minConfidence": 0.6,
+    "legacy": {
+      "kept": 0,
+      "lost": 870,
+      "lostRate": 0.725
+    },
+    "content": {
+      "kept": 870,
+      "lost": 330,
+      "lostRate": 0.275
+    },
+    "test": {
+      "legacyLostRate": 0.706,
+      "contentLostRate": 0.294,
+      "legacyErr": 0.026,
+      "contentErr": 0.068
+    },
+    "noise": {
+      "droppedNoiseSegments": 1200,
+      "allDroppedWereNoise": true,
+      "fillerKept": 2400
+    },
+    "savedShortSentences": 870,
+    "toleranceOk": true
+  },
+  "order": {
+    "cases": 500,
+    "ties": 888,
+    "startOnly": {
+      "inversions": 888
+    },
+    "stable": {
+      "inversions": 0
+    }
+  },
+  "precision": {
+    "n": 400,
+    "stepMs": 10,
+    "maxErrorMs": 5,
+    "meanErrorMs": 2.47,
+    "humanAudibleDiffMs": 20
+  },
+  "replayConsistent": true,
+  "ok": true
+}
