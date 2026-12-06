@@ -1,0 +1,395 @@
+{
+  "generatedAt": "2026-12-06T16:30:51.877Z",
+  "replayConsistent": true,
+  "expectationsPassed": true,
+  "expected": {
+    "duckCount": 2,
+    "unduckCount": 2,
+    "promptEndSources": [
+      "callback",
+      "timer"
+    ],
+    "callbackEndAt": 2600,
+    "timerReleaseAt": 5200,
+    "callSavedPositionMs": 12000,
+    "callResumePositionMs": 12000,
+    "routePausePositionMs": 15000,
+    "routeDecisions": [
+      "pause",
+      "continue"
+    ],
+    "musicPauseReasons": [
+      "call",
+      "device_unplug"
+    ],
+    "finalPlaying": true,
+    "finalPositionMs": 15000,
+    "identicalTrace": true
+  },
+  "formulaDemo": {
+    "durationMs": 5000,
+    "marginMs": 200,
+    "playedMs": 1200,
+    "remainingMs": 4000
+  },
+  "tally": {
+    "duck": 2,
+    "unduck": 2,
+    "promptEnd": [
+      {
+        "id": "nav-turn-1",
+        "source": "callback",
+        "t": 2600
+      },
+      {
+        "id": "nav-turn-2",
+        "source": "timer",
+        "t": 5200
+      }
+    ],
+    "callIn": 1,
+    "callEnd": 1,
+    "routeLoss": [
+      {
+        "device": "bluetooth_headset",
+        "action": "pause",
+        "private": true
+      },
+      {
+        "device": "bluetooth_speaker",
+        "action": "continue",
+        "private": false
+      }
+    ],
+    "musicPause": [
+      {
+        "reason": "call",
+        "positionMs": 12000,
+        "t": 6100
+      },
+      {
+        "reason": "device_unplug",
+        "positionMs": 15000,
+        "t": 10100
+      }
+    ],
+    "musicResume": [
+      {
+        "positionMs": 12000,
+        "t": 9000
+      },
+      {
+        "positionMs": 15000,
+        "t": 10300
+      }
+    ],
+    "focusRequest": [
+      {
+        "id": "nav-turn-1",
+        "kind": "transient",
+        "duck": "music"
+      },
+      {
+        "id": "nav-turn-2",
+        "kind": "transient",
+        "duck": "music"
+      }
+    ],
+    "focusRelease": 2
+  },
+  "opTrace": [
+    {
+      "at": 0,
+      "op": "music-start",
+      "id": null,
+      "outcome": "music-start position=0"
+    },
+    {
+      "at": 1000,
+      "op": "prompt-callback",
+      "id": "nav-turn-1",
+      "outcome": "play-nav-prompt completion=callback"
+    },
+    {
+      "at": 2600,
+      "op": "prompt-callback-end",
+      "id": "nav-turn-1",
+      "outcome": "player-ended-callback"
+    },
+    {
+      "at": 4000,
+      "op": "prompt-timer",
+      "id": "nav-turn-2",
+      "outcome": "play-nav-prompt completion=timer releaseAt=5200"
+    },
+    {
+      "at": 5100,
+      "op": "tick",
+      "id": null,
+      "outcome": "tick fired=[none]"
+    },
+    {
+      "at": 5200,
+      "op": "tick",
+      "id": null,
+      "outcome": "tick fired=[timer]"
+    },
+    {
+      "at": 6000,
+      "op": "report-position",
+      "id": null,
+      "outcome": "report-position 12000"
+    },
+    {
+      "at": 6100,
+      "op": "call-in",
+      "id": null,
+      "outcome": "call-in action=pause saved=12000"
+    },
+    {
+      "at": 9000,
+      "op": "call-end",
+      "id": null,
+      "outcome": "call-end action=play position=12000"
+    },
+    {
+      "at": 10000,
+      "op": "report-position",
+      "id": null,
+      "outcome": "report-position 15000"
+    },
+    {
+      "at": 10100,
+      "op": "device-out",
+      "id": null,
+      "outcome": "device-out bluetooth_headset -> pause"
+    },
+    {
+      "at": 10300,
+      "op": "route-resume",
+      "id": null,
+      "outcome": "route-resume action=play position=15000"
+    },
+    {
+      "at": 10500,
+      "op": "device-out",
+      "id": null,
+      "outcome": "device-out bluetooth_speaker -> continue"
+    },
+    {
+      "at": 20000,
+      "op": "tick",
+      "id": null,
+      "outcome": "tick fired=[none]"
+    }
+  ],
+  "timeline": [
+    {
+      "seq": 1,
+      "t": 0,
+      "type": "music-start",
+      "positionMs": 0,
+      "volume": 1
+    },
+    {
+      "seq": 2,
+      "t": 1000,
+      "type": "focus-request",
+      "id": "nav-turn-1",
+      "kind": "transient",
+      "granted": true,
+      "duck": "music",
+      "mixed": false
+    },
+    {
+      "seq": 3,
+      "t": 1000,
+      "type": "duck",
+      "target": "music",
+      "from": 1,
+      "to": 0.2,
+      "reason": "transient-focus"
+    },
+    {
+      "seq": 4,
+      "t": 1000,
+      "type": "prompt-start",
+      "id": "nav-turn-1",
+      "durationMs": 3000,
+      "marginMs": 200,
+      "at": 1000
+    },
+    {
+      "seq": 5,
+      "t": 2600,
+      "type": "prompt-end",
+      "id": "nav-turn-1",
+      "source": "callback",
+      "playedMs": 0,
+      "durationMs": 3000
+    },
+    {
+      "seq": 6,
+      "t": 2600,
+      "type": "focus-release",
+      "holder": "prompt",
+      "id": "nav-turn-1",
+      "kind": "transient"
+    },
+    {
+      "seq": 7,
+      "t": 2600,
+      "type": "unduck",
+      "target": "music",
+      "to": 1
+    },
+    {
+      "seq": 8,
+      "t": 4000,
+      "type": "focus-request",
+      "id": "nav-turn-2",
+      "kind": "transient",
+      "granted": true,
+      "duck": "music",
+      "mixed": false
+    },
+    {
+      "seq": 9,
+      "t": 4000,
+      "type": "duck",
+      "target": "music",
+      "from": 1,
+      "to": 0.2,
+      "reason": "transient-focus"
+    },
+    {
+      "seq": 10,
+      "t": 4000,
+      "type": "prompt-start",
+      "id": "nav-turn-2",
+      "durationMs": 1000,
+      "marginMs": 200,
+      "at": 4000
+    },
+    {
+      "seq": 11,
+      "t": 5200,
+      "type": "prompt-end",
+      "id": "nav-turn-2",
+      "source": "timer",
+      "playedMs": 0,
+      "durationMs": 1000
+    },
+    {
+      "seq": 12,
+      "t": 5200,
+      "type": "focus-release",
+      "holder": "prompt",
+      "id": "nav-turn-2",
+      "kind": "transient"
+    },
+    {
+      "seq": 13,
+      "t": 5200,
+      "type": "unduck",
+      "target": "music",
+      "to": 1
+    },
+    {
+      "seq": 14,
+      "t": 6100,
+      "type": "call-in",
+      "savedPositionMs": 12000,
+      "wasPlaying": true
+    },
+    {
+      "seq": 15,
+      "t": 6100,
+      "type": "music-pause",
+      "reason": "call",
+      "positionMs": 12000,
+      "wasPlaying": true
+    },
+    {
+      "seq": 16,
+      "t": 9000,
+      "type": "call-end",
+      "positionMs": 12000
+    },
+    {
+      "seq": 17,
+      "t": 9000,
+      "type": "music-resume",
+      "positionMs": 12000
+    },
+    {
+      "seq": 18,
+      "t": 10100,
+      "type": "route-loss",
+      "device": {
+        "kind": "bluetooth_headset",
+        "private": true,
+        "known": true
+      },
+      "action": "pause",
+      "private": true,
+      "reason": "private_device_unplugged"
+    },
+    {
+      "seq": 19,
+      "t": 10100,
+      "type": "music-pause",
+      "reason": "device_unplug",
+      "positionMs": 15000,
+      "wasPlaying": true
+    },
+    {
+      "seq": 20,
+      "t": 10300,
+      "type": "music-resume",
+      "positionMs": 15000
+    },
+    {
+      "seq": 21,
+      "t": 10500,
+      "type": "route-loss",
+      "device": {
+        "kind": "bluetooth_speaker",
+        "private": false,
+        "known": true
+      },
+      "action": "continue",
+      "private": false,
+      "reason": "shared_device_disconnected"
+    }
+  ],
+  "strategySummary": {
+    "exclusive": {
+      "stops": 3,
+      "musicStoppedRepeatedly": true
+    },
+    "transientDuck": {
+      "ducks": 3,
+      "recovered": 3,
+      "stops": 0
+    },
+    "mix": {
+      "prompts": 3,
+      "maskingRisk": true
+    }
+  },
+  "finalState": {
+    "holder": "music",
+    "music": {
+      "playing": true,
+      "positionMs": 15000,
+      "volume": 1,
+      "preDuckVolume": 1,
+      "ducked": false,
+      "pausedReason": null
+    },
+    "activePrompt": null,
+    "callSession": null,
+    "routePause": null
+  }
+}
