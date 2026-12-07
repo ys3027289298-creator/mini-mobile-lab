@@ -1,0 +1,529 @@
+{
+  "storyNumbers": {
+    "overallGapPpDevice": -1.2,
+    "narrowWidthThreshold": 360,
+    "narrowCellMaxPx": 30,
+    "minChineseChars": 2,
+    "linkedAccountShare": 0.3,
+    "deviceSampleInflation": 0.3,
+    "personGapPp": -0.3,
+    "relativeDeclinePct": {
+      "wide": 0,
+      "narrow": -13
+    }
+  },
+  "deviceReport": {
+    "basis": "device-hash",
+    "control": {
+      "users": 13000,
+      "retained": 4980
+    },
+    "treatment": {
+      "users": 13000,
+      "retained": 4824
+    },
+    "comparison": {
+      "controlRatePct": 38.3077,
+      "treatmentRatePct": 37.1077,
+      "gapPp": -1.2,
+      "relativePct": -3.1325,
+      "sePp": 0.6011,
+      "z": -1.9962,
+      "pValue": 0.045911,
+      "ciLowPp": -2.3781,
+      "ciHighPp": -0.0219,
+      "significant": true,
+      "crossesZero": false
+    },
+    "verdict": {
+      "label": "significant",
+      "text": "差异 -1.20pp，95% 区间 [-2.38, -0.02] 不含 0，统计显著"
+    }
+  },
+  "segmentAnalysis": {
+    "threshold": 360,
+    "modelRows": [
+      {
+        "model": "WidePhone-414",
+        "screenWidth": 414,
+        "cellWidth": 52,
+        "segment": "wide",
+        "aUsers": 4000,
+        "aRetained": 1680,
+        "bUsers": 4000,
+        "bRetained": 1680
+      },
+      {
+        "model": "WidePhone-390",
+        "screenWidth": 390,
+        "cellWidth": 49,
+        "segment": "wide",
+        "aUsers": 3000,
+        "aRetained": 1260,
+        "bUsers": 3000,
+        "bRetained": 1260
+      },
+      {
+        "model": "WideEdge-360",
+        "screenWidth": 360,
+        "cellWidth": 45,
+        "segment": "wide",
+        "aUsers": 2000,
+        "aRetained": 840,
+        "bUsers": 2000,
+        "bRetained": 840
+      },
+      {
+        "model": "NarrowPhone-320",
+        "screenWidth": 320,
+        "cellWidth": 28,
+        "segment": "narrow",
+        "aUsers": 2000,
+        "aRetained": 600,
+        "bUsers": 2000,
+        "bRetained": 522
+      },
+      {
+        "model": "NarrowPhone-300",
+        "screenWidth": 300,
+        "cellWidth": 26,
+        "segment": "narrow",
+        "aUsers": 1000,
+        "aRetained": 300,
+        "bUsers": 1000,
+        "bRetained": 261
+      },
+      {
+        "model": "NarrowPhone-359",
+        "screenWidth": 359,
+        "cellWidth": 29,
+        "segment": "narrow",
+        "aUsers": 1000,
+        "aRetained": 300,
+        "bUsers": 1000,
+        "bRetained": 261
+      }
+    ],
+    "aggregatedFromModels": [
+      {
+        "segment": "wide",
+        "aUsers": 9000,
+        "aRetained": 3780,
+        "bUsers": 9000,
+        "bRetained": 3780,
+        "cellWidthMin": 45,
+        "cellWidthMax": 52
+      },
+      {
+        "segment": "narrow",
+        "aUsers": 4000,
+        "aRetained": 1200,
+        "bUsers": 4000,
+        "bRetained": 1044,
+        "cellWidthMin": 26,
+        "cellWidthMax": 29
+      }
+    ],
+    "aggregateCheck": [
+      {
+        "segment": "wide",
+        "aUsersMatch": true,
+        "aRetainedMatch": true,
+        "bUsersMatch": true,
+        "bRetainedMatch": true
+      },
+      {
+        "segment": "narrow",
+        "aUsersMatch": true,
+        "aRetainedMatch": true,
+        "bUsersMatch": true,
+        "bRetainedMatch": true
+      }
+    ],
+    "decomposition": {
+      "overallGapPp": -1.2,
+      "withinContributionPp": -1.2,
+      "mixContributionPp": 0,
+      "reconciledGapPp": -1.2,
+      "maxReconcileErrorPp": 1.7763568394002505e-15,
+      "contributions": [
+        {
+          "segment": "wide",
+          "aWeight": 0.692308,
+          "bWeight": 0.692308,
+          "weight": 0.692308,
+          "gapPp": 0,
+          "relativeDeclinePct": 0,
+          "contributionPp": 0
+        },
+        {
+          "segment": "narrow",
+          "aWeight": 0.307692,
+          "bWeight": 0.307692,
+          "weight": 0.307692,
+          "gapPp": -3.9,
+          "relativeDeclinePct": -13,
+          "contributionPp": -1.2
+        }
+      ]
+    },
+    "relativeDeclinePct": {
+      "wide": 0,
+      "narrow": -13
+    }
+  },
+  "personRecompute": {
+    "basis": "account-hash",
+    "control": {
+      "users": 10000,
+      "retained": 4000
+    },
+    "treatment": {
+      "users": 10000,
+      "retained": 3970
+    },
+    "comparison": {
+      "controlRatePct": 40,
+      "treatmentRatePct": 39.7,
+      "gapPp": -0.3,
+      "relativePct": -0.75,
+      "sePp": 0.6924,
+      "z": -0.4333,
+      "pValue": 0.664807,
+      "ciLowPp": -1.657,
+      "ciHighPp": 1.057,
+      "significant": false,
+      "crossesZero": true
+    },
+    "verdict": {
+      "label": "noise",
+      "text": "差异 -0.30pp，95% 区间 [-1.66, 1.06] 跨过 0，落在噪声范围"
+    },
+    "ciWidthRatioDeviceOverPerson": 0.8770580193070292
+  },
+  "routingAnalysis": {
+    "universe": {
+      "accountCount": 20000,
+      "deviceCount": 26000,
+      "linkedAccountCount": 6000,
+      "linkedShare": 0.3,
+      "deviceToAccountRatio": 1.3
+    },
+    "simulations": {
+      "device": {
+        "strategy": "device",
+        "deviceGroupCounts": {
+          "A": 13166,
+          "B": 12834
+        },
+        "accountGroupCounts": {
+          "A": 8660,
+          "B": 8391
+        },
+        "splitAccounts": 2949,
+        "linkedSplitAccounts": 2949,
+        "splitRateAll": 0.14745,
+        "linkedSplitRate": 0.4915,
+        "unitConsistency": 0.85255,
+        "deviceToAccountRatio": 1.3,
+        "mappedAccounts": 0,
+        "unmappedDevices": 0
+      },
+      "account": {
+        "strategy": "account",
+        "deviceGroupCounts": {
+          "A": 13143,
+          "B": 12857
+        },
+        "accountGroupCounts": {
+          "A": 10093,
+          "B": 9907
+        },
+        "splitAccounts": 0,
+        "linkedSplitAccounts": 0,
+        "splitRateAll": 0,
+        "linkedSplitRate": 0,
+        "unitConsistency": 1,
+        "deviceToAccountRatio": 1.3,
+        "mappedAccounts": 20000,
+        "unmappedDevices": 0
+      },
+      "hybrid": {
+        "strategy": "hybrid",
+        "deviceGroupCounts": {
+          "A": 13143,
+          "B": 12857
+        },
+        "accountGroupCounts": {
+          "A": 10093,
+          "B": 9907
+        },
+        "splitAccounts": 0,
+        "linkedSplitAccounts": 0,
+        "splitRateAll": 0,
+        "linkedSplitRate": 0,
+        "unitConsistency": 1,
+        "deviceToAccountRatio": 1.3,
+        "mappedAccounts": 20000,
+        "unmappedDevices": 0
+      }
+    },
+    "comparison": {
+      "rows": [
+        {
+          "id": "device",
+          "name": "按设备哈希",
+          "keyUnit": "deviceId（非唯一：同一账号多台设备）",
+          "extraAccountLookup": false,
+          "summary": "零额外查询、接入最省事；但打通账号的多台设备会被重复计入，还可能被分到不同组。",
+          "strategy": "device",
+          "extraAccountQueries": 0,
+          "cacheHits": 0,
+          "estimatedLookupMsUpperBound": 0,
+          "costUnits": 0,
+          "accountCount": 20000,
+          "mappedAccounts": 0,
+          "unmappedDevices": 0,
+          "assignmentConsistency": 0.85255,
+          "splitLeakRate": 0.14745,
+          "linkedSplitRate": 0.4915,
+          "duplicateInflation": 0.30000000000000004,
+          "sampleUnitFidelity": 0.7692307692307693,
+          "accuracyScore": 0.8192223076923077
+        },
+        {
+          "id": "account",
+          "name": "按账号哈希",
+          "keyUnit": "accountId（数据库唯一）",
+          "extraAccountLookup": true,
+          "summary": "一个账号永远一组、样本按人不重复；分流时要多一次设备到账号的查询。",
+          "strategy": "account",
+          "extraAccountQueries": 26000,
+          "cacheHits": 0,
+          "estimatedLookupMsUpperBound": 52000,
+          "costUnits": 26000,
+          "accountCount": 20000,
+          "mappedAccounts": 20000,
+          "unmappedDevices": 0,
+          "assignmentConsistency": 1,
+          "splitLeakRate": 0,
+          "linkedSplitRate": 0,
+          "duplicateInflation": 0.30000000000000004,
+          "sampleUnitFidelity": 1,
+          "accuracyScore": 1
+        },
+        {
+          "id": "hybrid",
+          "name": "账号优先 + 设备兜底",
+          "keyUnit": "有映射用 accountId，无映射用 deviceId，分析按账号拼接",
+          "extraAccountLookup": true,
+          "summary": "覆盖率内享受账号口径，未登录/未打通设备先按设备兜底并在分析侧 stitching。",
+          "strategy": "hybrid",
+          "extraAccountQueries": 26000,
+          "cacheHits": 0,
+          "estimatedLookupMsUpperBound": 52000,
+          "costUnits": 26000,
+          "accountCount": 20000,
+          "mappedAccounts": 20000,
+          "unmappedDevices": 0,
+          "assignmentConsistency": 1,
+          "splitLeakRate": 0,
+          "linkedSplitRate": 0,
+          "duplicateInflation": 0.30000000000000004,
+          "sampleUnitFidelity": 1,
+          "accuracyScore": 1
+        }
+      ],
+      "gate": {
+        "assumptionHolds": false,
+        "mustRedoExperiment": true,
+        "reasons": [
+          "账号打通比例 30% 不为零，同一人可能有多台设备",
+          "设备哈希下 49.1% 的打通账号被拆到 A/B 两组",
+          "设备数/账号数 = 1.30，按设备计数重复计入约 30%",
+          "全部账号中 14.7% 跨组，两组样本不再独立"
+        ],
+        "rule": "分流依据在账号打通之后失效；假设不成立时，整套实验结论按账号口径重算"
+      },
+      "recommended": {
+        "choice": "account",
+        "targetArchitecture": "account-hash",
+        "migrationPath": "hybrid",
+        "rationale": "设备口径的分组一致性与样本单位保真度都不达标（打通账号跨组、样本膨胀 30%），结论必须按账号重算；账号哈希成本是每台设备一次可缓存的查询，换取唯一键和正确置信区间，值得。",
+        "costAccuracyTradeoff": {
+          "device": "成本 0 查询单位 / 准确率 81.9",
+          "account": "成本 26000 查询单位 / 准确率 100.0",
+          "hybrid": "成本 26000 查询单位 / 准确率 100.0"
+        }
+      }
+    }
+  },
+  "renderDecision": {
+    "metrics": {
+      "fontSize": 10,
+      "cjkRatio": 1,
+      "latinRatio": 0.52,
+      "digitRatio": 0.56,
+      "spaceRatio": 0.28,
+      "cellPaddingX": 2,
+      "barPaddingX": 3,
+      "minCjkChars": 2,
+      "reservedWidth": 0
+    },
+    "minBarWidth": 26,
+    "cellSweep": [
+      {
+        "cellWidth": 24,
+        "mode": "dot",
+        "ratio": 0.7692,
+        "maxCjkChars": 1,
+        "reason": "ratio=0.769 < 1：可用宽度 20.0px 小于事件条最小宽度 26.0px（最多放 1 个中文字，少于最少 2 个），事件条降级为圆点"
+      },
+      {
+        "cellWidth": 26,
+        "mode": "dot",
+        "ratio": 0.8462,
+        "maxCjkChars": 1,
+        "reason": "ratio=0.846 < 1：可用宽度 22.0px 小于事件条最小宽度 26.0px（最多放 1 个中文字，少于最少 2 个），事件条降级为圆点"
+      },
+      {
+        "cellWidth": 28,
+        "mode": "dot",
+        "ratio": 0.9231,
+        "maxCjkChars": 1,
+        "reason": "ratio=0.923 < 1：可用宽度 24.0px 小于事件条最小宽度 26.0px（最多放 1 个中文字，少于最少 2 个），事件条降级为圆点"
+      },
+      {
+        "cellWidth": 29,
+        "mode": "dot",
+        "ratio": 0.9615,
+        "maxCjkChars": 1,
+        "reason": "ratio=0.962 < 1：可用宽度 25.0px 小于事件条最小宽度 26.0px（最多放 1 个中文字，少于最少 2 个），事件条降级为圆点"
+      },
+      {
+        "cellWidth": 30,
+        "mode": "bar",
+        "ratio": 1,
+        "maxCjkChars": 2,
+        "reason": "ratio=1.000 >= 1：可用宽度 26.0px 不小于事件条最小宽度 26.0px（可放 2 个中文字），保留事件条"
+      },
+      {
+        "cellWidth": 32,
+        "mode": "bar",
+        "ratio": 1.0769,
+        "maxCjkChars": 2,
+        "reason": "ratio=1.077 >= 1：可用宽度 28.0px 不小于事件条最小宽度 26.0px（可放 2 个中文字），保留事件条"
+      },
+      {
+        "cellWidth": 45,
+        "mode": "bar",
+        "ratio": 1.5769,
+        "maxCjkChars": 3,
+        "reason": "ratio=1.577 >= 1：可用宽度 41.0px 不小于事件条最小宽度 26.0px（可放 3 个中文字），保留事件条"
+      },
+      {
+        "cellWidth": 49,
+        "mode": "bar",
+        "ratio": 1.7308,
+        "maxCjkChars": 3,
+        "reason": "ratio=1.731 >= 1：可用宽度 45.0px 不小于事件条最小宽度 26.0px（可放 3 个中文字），保留事件条"
+      },
+      {
+        "cellWidth": 52,
+        "mode": "bar",
+        "ratio": 1.8462,
+        "maxCjkChars": 4,
+        "reason": "ratio=1.846 >= 1：可用宽度 48.0px 不小于事件条最小宽度 26.0px（可放 4 个中文字），保留事件条"
+      },
+      {
+        "cellWidth": 64,
+        "mode": "bar",
+        "ratio": 2.3077,
+        "maxCjkChars": 5,
+        "reason": "ratio=2.308 >= 1：可用宽度 60.0px 不小于事件条最小宽度 26.0px（可放 5 个中文字），保留事件条"
+      }
+    ],
+    "modelCells": [
+      {
+        "model": "WidePhone-414",
+        "screenWidth": 414,
+        "cellWidth": 52,
+        "segment": "wide",
+        "mode": "bar",
+        "ratio": 1.8462
+      },
+      {
+        "model": "WidePhone-390",
+        "screenWidth": 390,
+        "cellWidth": 49,
+        "segment": "wide",
+        "mode": "bar",
+        "ratio": 1.7308
+      },
+      {
+        "model": "WideEdge-360",
+        "screenWidth": 360,
+        "cellWidth": 45,
+        "segment": "wide",
+        "mode": "bar",
+        "ratio": 1.5769
+      },
+      {
+        "model": "NarrowPhone-320",
+        "screenWidth": 320,
+        "cellWidth": 28,
+        "segment": "narrow",
+        "mode": "dot",
+        "ratio": 0.9231
+      },
+      {
+        "model": "NarrowPhone-300",
+        "screenWidth": 300,
+        "cellWidth": 26,
+        "segment": "narrow",
+        "mode": "dot",
+        "ratio": 0.8462
+      },
+      {
+        "model": "NarrowPhone-359",
+        "screenWidth": 359,
+        "cellWidth": 29,
+        "segment": "narrow",
+        "mode": "dot",
+        "ratio": 0.9615
+      }
+    ],
+    "narrowAllDots": true,
+    "wideAllBars": true
+  },
+  "conclusion": {
+    "headline": "头条 -1.2pp 不是新布局对全量用户的负面影响：差异全部来自 <360 窄屏的日历事件条裁剪，叠加设备口径把样本算大、置信区间算窄。",
+    "rootCause": "窄屏月格 <30px，事件条最小宽度（2 个中文字 + 内边距 = 26px@10px）放不下 28px 格的可用宽度 24px，事件条被裁剪，用户看到空月份误以为未同步而退出。",
+    "measurement": "设备哈希分流使 30% 打通账号的多台设备被重复计入（设备数=账号数×1.3），并可能跨组；按账号重算后总差仅 -0.3pp，95% 区间跨 0，属于噪声。",
+    "productFix": "渲染前用 ratio=格子可用宽度/事件条最小宽度 判断，ratio<1 改圆点；事件条最小宽度按最少 2 个中文字定出，标签按可放字数截断。",
+    "experimentFix": "分流与计数改用数据库唯一的 accountId；设备方案零查询但重复计入，账号方案多一次可缓存的账号查询但单位精确；推荐账号口径为目标、混合口径为迁移路径。",
+    "risk": "设备分流的隐含假设是“设备标识≈人”。账号打通之后该依据失效；若账号映射/打通数据不可信，整套实验结论必须按账号口径重来。",
+    "checks": {
+      "headlineMatchesStory": true,
+      "wideRelativeZero": true,
+      "narrowRelativeMinus13": true,
+      "decompositionReconciles": true,
+      "narrowContributionIsHeadline": true,
+      "personGapMatchesStory": true,
+      "personIsNoise": true,
+      "deviceLooksSignificant": true,
+      "narrowCellsAllDots": true,
+      "wideCellsAllBars": true,
+      "routingGateFailsForDevice": true,
+      "ciNarrowingMatchesInflation": true
+    },
+    "allChecksPass": true,
+    "decision": {
+      "rollbackLayout": false,
+      "fixCalendarNarrowRender": true,
+      "switchBucketingToAccount": true,
+      "rerunExperimentOnAccountBasis": true,
+      "routingChoice": "account"
+    }
+  }
+}

@@ -1,0 +1,515 @@
+{
+  "generatedBy": "calendar/bench/run-cell-fit.mjs",
+  "rule": "ratio = cellAvailableWidth / eventBarMinWidth; ratio < 1 -> dot, else bar",
+  "metrics": {
+    "fontSize": 10,
+    "cjkRatio": 1,
+    "latinRatio": 0.52,
+    "digitRatio": 0.56,
+    "spaceRatio": 0.28,
+    "cellPaddingX": 2,
+    "barPaddingX": 3,
+    "minCjkChars": 2,
+    "reservedWidth": 0
+  },
+  "eventBarMinWidth": 26,
+  "sweep": [
+    {
+      "cellWidth": 18,
+      "availableWidth": 14,
+      "ratio": 0.5385,
+      "maxCjkChars": 0,
+      "mode": "dot"
+    },
+    {
+      "cellWidth": 19,
+      "availableWidth": 15,
+      "ratio": 0.5769,
+      "maxCjkChars": 0,
+      "mode": "dot"
+    },
+    {
+      "cellWidth": 20,
+      "availableWidth": 16,
+      "ratio": 0.6154,
+      "maxCjkChars": 1,
+      "mode": "dot"
+    },
+    {
+      "cellWidth": 21,
+      "availableWidth": 17,
+      "ratio": 0.6538,
+      "maxCjkChars": 1,
+      "mode": "dot"
+    },
+    {
+      "cellWidth": 22,
+      "availableWidth": 18,
+      "ratio": 0.6923,
+      "maxCjkChars": 1,
+      "mode": "dot"
+    },
+    {
+      "cellWidth": 23,
+      "availableWidth": 19,
+      "ratio": 0.7308,
+      "maxCjkChars": 1,
+      "mode": "dot"
+    },
+    {
+      "cellWidth": 24,
+      "availableWidth": 20,
+      "ratio": 0.7692,
+      "maxCjkChars": 1,
+      "mode": "dot"
+    },
+    {
+      "cellWidth": 25,
+      "availableWidth": 21,
+      "ratio": 0.8077,
+      "maxCjkChars": 1,
+      "mode": "dot"
+    },
+    {
+      "cellWidth": 26,
+      "availableWidth": 22,
+      "ratio": 0.8462,
+      "maxCjkChars": 1,
+      "mode": "dot"
+    },
+    {
+      "cellWidth": 27,
+      "availableWidth": 23,
+      "ratio": 0.8846,
+      "maxCjkChars": 1,
+      "mode": "dot"
+    },
+    {
+      "cellWidth": 28,
+      "availableWidth": 24,
+      "ratio": 0.9231,
+      "maxCjkChars": 1,
+      "mode": "dot"
+    },
+    {
+      "cellWidth": 29,
+      "availableWidth": 25,
+      "ratio": 0.9615,
+      "maxCjkChars": 1,
+      "mode": "dot"
+    },
+    {
+      "cellWidth": 30,
+      "availableWidth": 26,
+      "ratio": 1,
+      "maxCjkChars": 2,
+      "mode": "bar"
+    },
+    {
+      "cellWidth": 31,
+      "availableWidth": 27,
+      "ratio": 1.0385,
+      "maxCjkChars": 2,
+      "mode": "bar"
+    },
+    {
+      "cellWidth": 32,
+      "availableWidth": 28,
+      "ratio": 1.0769,
+      "maxCjkChars": 2,
+      "mode": "bar"
+    },
+    {
+      "cellWidth": 33,
+      "availableWidth": 29,
+      "ratio": 1.1154,
+      "maxCjkChars": 2,
+      "mode": "bar"
+    },
+    {
+      "cellWidth": 34,
+      "availableWidth": 30,
+      "ratio": 1.1538,
+      "maxCjkChars": 2,
+      "mode": "bar"
+    },
+    {
+      "cellWidth": 35,
+      "availableWidth": 31,
+      "ratio": 1.1923,
+      "maxCjkChars": 2,
+      "mode": "bar"
+    },
+    {
+      "cellWidth": 36,
+      "availableWidth": 32,
+      "ratio": 1.2308,
+      "maxCjkChars": 2,
+      "mode": "bar"
+    },
+    {
+      "cellWidth": 37,
+      "availableWidth": 33,
+      "ratio": 1.2692,
+      "maxCjkChars": 2,
+      "mode": "bar"
+    },
+    {
+      "cellWidth": 38,
+      "availableWidth": 34,
+      "ratio": 1.3077,
+      "maxCjkChars": 2,
+      "mode": "bar"
+    },
+    {
+      "cellWidth": 39,
+      "availableWidth": 35,
+      "ratio": 1.3462,
+      "maxCjkChars": 2,
+      "mode": "bar"
+    },
+    {
+      "cellWidth": 40,
+      "availableWidth": 36,
+      "ratio": 1.3846,
+      "maxCjkChars": 3,
+      "mode": "bar"
+    },
+    {
+      "cellWidth": 41,
+      "availableWidth": 37,
+      "ratio": 1.4231,
+      "maxCjkChars": 3,
+      "mode": "bar"
+    },
+    {
+      "cellWidth": 42,
+      "availableWidth": 38,
+      "ratio": 1.4615,
+      "maxCjkChars": 3,
+      "mode": "bar"
+    },
+    {
+      "cellWidth": 43,
+      "availableWidth": 39,
+      "ratio": 1.5,
+      "maxCjkChars": 3,
+      "mode": "bar"
+    },
+    {
+      "cellWidth": 44,
+      "availableWidth": 40,
+      "ratio": 1.5385,
+      "maxCjkChars": 3,
+      "mode": "bar"
+    },
+    {
+      "cellWidth": 45,
+      "availableWidth": 41,
+      "ratio": 1.5769,
+      "maxCjkChars": 3,
+      "mode": "bar"
+    },
+    {
+      "cellWidth": 46,
+      "availableWidth": 42,
+      "ratio": 1.6154,
+      "maxCjkChars": 3,
+      "mode": "bar"
+    },
+    {
+      "cellWidth": 47,
+      "availableWidth": 43,
+      "ratio": 1.6538,
+      "maxCjkChars": 3,
+      "mode": "bar"
+    },
+    {
+      "cellWidth": 48,
+      "availableWidth": 44,
+      "ratio": 1.6923,
+      "maxCjkChars": 3,
+      "mode": "bar"
+    },
+    {
+      "cellWidth": 49,
+      "availableWidth": 45,
+      "ratio": 1.7308,
+      "maxCjkChars": 3,
+      "mode": "bar"
+    },
+    {
+      "cellWidth": 50,
+      "availableWidth": 46,
+      "ratio": 1.7692,
+      "maxCjkChars": 4,
+      "mode": "bar"
+    },
+    {
+      "cellWidth": 51,
+      "availableWidth": 47,
+      "ratio": 1.8077,
+      "maxCjkChars": 4,
+      "mode": "bar"
+    },
+    {
+      "cellWidth": 52,
+      "availableWidth": 48,
+      "ratio": 1.8462,
+      "maxCjkChars": 4,
+      "mode": "bar"
+    },
+    {
+      "cellWidth": 53,
+      "availableWidth": 49,
+      "ratio": 1.8846,
+      "maxCjkChars": 4,
+      "mode": "bar"
+    },
+    {
+      "cellWidth": 54,
+      "availableWidth": 50,
+      "ratio": 1.9231,
+      "maxCjkChars": 4,
+      "mode": "bar"
+    },
+    {
+      "cellWidth": 55,
+      "availableWidth": 51,
+      "ratio": 1.9615,
+      "maxCjkChars": 4,
+      "mode": "bar"
+    },
+    {
+      "cellWidth": 56,
+      "availableWidth": 52,
+      "ratio": 2,
+      "maxCjkChars": 4,
+      "mode": "bar"
+    },
+    {
+      "cellWidth": 57,
+      "availableWidth": 53,
+      "ratio": 2.0385,
+      "maxCjkChars": 4,
+      "mode": "bar"
+    },
+    {
+      "cellWidth": 58,
+      "availableWidth": 54,
+      "ratio": 2.0769,
+      "maxCjkChars": 4,
+      "mode": "bar"
+    },
+    {
+      "cellWidth": 59,
+      "availableWidth": 55,
+      "ratio": 2.1154,
+      "maxCjkChars": 4,
+      "mode": "bar"
+    },
+    {
+      "cellWidth": 60,
+      "availableWidth": 56,
+      "ratio": 2.1538,
+      "maxCjkChars": 5,
+      "mode": "bar"
+    },
+    {
+      "cellWidth": 61,
+      "availableWidth": 57,
+      "ratio": 2.1923,
+      "maxCjkChars": 5,
+      "mode": "bar"
+    },
+    {
+      "cellWidth": 62,
+      "availableWidth": 58,
+      "ratio": 2.2308,
+      "maxCjkChars": 5,
+      "mode": "bar"
+    },
+    {
+      "cellWidth": 63,
+      "availableWidth": 59,
+      "ratio": 2.2692,
+      "maxCjkChars": 5,
+      "mode": "bar"
+    },
+    {
+      "cellWidth": 64,
+      "availableWidth": 60,
+      "ratio": 2.3077,
+      "maxCjkChars": 5,
+      "mode": "bar"
+    },
+    {
+      "cellWidth": 65,
+      "availableWidth": 61,
+      "ratio": 2.3462,
+      "maxCjkChars": 5,
+      "mode": "bar"
+    },
+    {
+      "cellWidth": 66,
+      "availableWidth": 62,
+      "ratio": 2.3846,
+      "maxCjkChars": 5,
+      "mode": "bar"
+    },
+    {
+      "cellWidth": 67,
+      "availableWidth": 63,
+      "ratio": 2.4231,
+      "maxCjkChars": 5,
+      "mode": "bar"
+    },
+    {
+      "cellWidth": 68,
+      "availableWidth": 64,
+      "ratio": 2.4615,
+      "maxCjkChars": 5,
+      "mode": "bar"
+    },
+    {
+      "cellWidth": 69,
+      "availableWidth": 65,
+      "ratio": 2.5,
+      "maxCjkChars": 5,
+      "mode": "bar"
+    },
+    {
+      "cellWidth": 70,
+      "availableWidth": 66,
+      "ratio": 2.5385,
+      "maxCjkChars": 6,
+      "mode": "bar"
+    },
+    {
+      "cellWidth": 71,
+      "availableWidth": 67,
+      "ratio": 2.5769,
+      "maxCjkChars": 6,
+      "mode": "bar"
+    },
+    {
+      "cellWidth": 72,
+      "availableWidth": 68,
+      "ratio": 2.6154,
+      "maxCjkChars": 6,
+      "mode": "bar"
+    }
+  ],
+  "firstBarWidth": 30,
+  "models": [
+    {
+      "model": "WidePhone-414",
+      "screenWidth": 414,
+      "segment": "wide",
+      "cellWidth": 52,
+      "ratio": 1.8462,
+      "maxCjkChars": 4,
+      "mode": "bar",
+      "decisionReason": "ratio=1.846 >= 1：可用宽度 48.0px 不小于事件条最小宽度 26.0px（可放 4 个中文字），保留事件条"
+    },
+    {
+      "model": "WidePhone-390",
+      "screenWidth": 390,
+      "segment": "wide",
+      "cellWidth": 49,
+      "ratio": 1.7308,
+      "maxCjkChars": 3,
+      "mode": "bar",
+      "decisionReason": "ratio=1.731 >= 1：可用宽度 45.0px 不小于事件条最小宽度 26.0px（可放 3 个中文字），保留事件条"
+    },
+    {
+      "model": "WideEdge-360",
+      "screenWidth": 360,
+      "segment": "wide",
+      "cellWidth": 45,
+      "ratio": 1.5769,
+      "maxCjkChars": 3,
+      "mode": "bar",
+      "decisionReason": "ratio=1.577 >= 1：可用宽度 41.0px 不小于事件条最小宽度 26.0px（可放 3 个中文字），保留事件条"
+    },
+    {
+      "model": "NarrowPhone-320",
+      "screenWidth": 320,
+      "segment": "narrow",
+      "cellWidth": 28,
+      "ratio": 0.9231,
+      "maxCjkChars": 1,
+      "mode": "dot",
+      "decisionReason": "ratio=0.923 < 1：可用宽度 24.0px 小于事件条最小宽度 26.0px（最多放 1 个中文字，少于最少 2 个），事件条降级为圆点"
+    },
+    {
+      "model": "NarrowPhone-300",
+      "screenWidth": 300,
+      "segment": "narrow",
+      "cellWidth": 26,
+      "ratio": 0.8462,
+      "maxCjkChars": 1,
+      "mode": "dot",
+      "decisionReason": "ratio=0.846 < 1：可用宽度 22.0px 小于事件条最小宽度 26.0px（最多放 1 个中文字，少于最少 2 个），事件条降级为圆点"
+    },
+    {
+      "model": "NarrowPhone-359",
+      "screenWidth": 359,
+      "segment": "narrow",
+      "cellWidth": 29,
+      "ratio": 0.9615,
+      "maxCjkChars": 1,
+      "mode": "dot",
+      "decisionReason": "ratio=0.962 < 1：可用宽度 25.0px 小于事件条最小宽度 26.0px（最多放 1 个中文字，少于最少 2 个），事件条降级为圆点"
+    }
+  ],
+  "labelDemo": [
+    {
+      "cellWidth": 28,
+      "title": "产品评审会",
+      "mode": "dot",
+      "firstItem": {
+        "kind": "dot",
+        "eventId": "e1",
+        "title": "产品评审会"
+      }
+    },
+    {
+      "cellWidth": 40,
+      "title": "一个很长很长的产品评审会议标题",
+      "mode": "bar",
+      "firstItem": {
+        "kind": "bar",
+        "eventId": "e1",
+        "text": "一个…",
+        "rawText": "一个很长很长的产品评审会议标题",
+        "truncated": true,
+        "width": 30
+      }
+    }
+  ],
+  "anchors": {
+    "narrowCell28": {
+      "mode": "dot",
+      "ratio": 0.9231,
+      "maxCjkChars": 1
+    },
+    "boundary30": {
+      "mode": "bar",
+      "ratio": 1,
+      "maxCjkChars": 2
+    },
+    "wideCell64": {
+      "mode": "bar",
+      "ratio": 2.3077,
+      "maxCjkChars": 5
+    }
+  },
+  "storyAssertions": {
+    "allNarrowModelsDot": true,
+    "allWideModelsBar": true,
+    "narrowCellsUnder30": true,
+    "ratio28LessThanOne": true,
+    "ratio30EqualsOne": true
+  }
+}
