@@ -1,0 +1,126 @@
+{
+  "kind": "timer-state-storage-comparison",
+  "intervalMs": 1000,
+  "staleMultiplier": 20,
+  "staleThresholdMs": 20000,
+  "strategies": {
+    "global": {
+      "label": "模块级全局状态",
+      "accuracy": 0.3,
+      "isolation": 0,
+      "stateKeys": 1,
+      "complexity": 0.1,
+      "gc": "不需要（但也无法按实例回收）",
+      "use": "进程内同时只有一个计时器的演示/单实例页面"
+    },
+    "perInstance": {
+      "label": "按实例存 + id 键控 + 活跃度回收",
+      "accuracy": 0.98,
+      "isolation": 1,
+      "stateKeys": "N（活跃实例数）",
+      "complexity": 0.55,
+      "gc": "lastTickAt 超过 interval×20 清理",
+      "use": "同屏多个计时器、卡片列表、后台恢复要对账的真实应用"
+    }
+  },
+  "chosenForTenInstances": "perInstance",
+  "chosenForSingleInstance": "global",
+  "probePair": {
+    "instance": {
+      "pass": true,
+      "zero": {
+        "id": "zero-immediate",
+        "duration": 0,
+        "interval": 1000,
+        "remaining": 0,
+        "elapsed": 0,
+        "paused": false,
+        "done": true,
+        "destroyed": false,
+        "startedAt": 0,
+        "serverStartedAt": null,
+        "lastTickAt": 0,
+        "lastAt": 0,
+        "finishedAt": 0
+      },
+      "paused": {
+        "id": "zero-paused",
+        "duration": 0,
+        "interval": 1000,
+        "remaining": 0,
+        "elapsed": 0,
+        "paused": true,
+        "done": false,
+        "destroyed": false,
+        "startedAt": 0,
+        "serverStartedAt": null,
+        "lastTickAt": 0,
+        "lastAt": 0,
+        "finishedAt": null
+      }
+    },
+    "global": {
+      "togetherPass": false,
+      "immediateCaseBlockedByStickyPause": true,
+      "reversedOrderLeak": true
+    }
+  },
+  "globalCrossTalk": {
+    "aCreationRemaining": 1000,
+    "bCreationRemaining": 2000,
+    "sharedAfterTickRemaining": 1800,
+    "aExpectedAfter200": 800,
+    "crossTalk": true,
+    "overwrittenBy": "B"
+  },
+  "tenTimers": {
+    "isolationOk": true,
+    "gcOk": true,
+    "sweepRemoved": 8,
+    "survivorsAfterSweep": [
+      "t0",
+      "t1"
+    ],
+    "sizeAfterDestroy": 1
+  },
+  "scale": {
+    "n": 2000,
+    "globalStateKeys": 1,
+    "instanceStateKeysAfterCreate": 2000,
+    "keysRatio": 2000,
+    "sweepRemoved": 2000,
+    "instanceKeysAfterSweep": 0,
+    "reclaimedAll": true
+  },
+  "timing": {
+    "timers": 10,
+    "rounds": 1000,
+    "ticks": 10000,
+    "globalMs": 2.087,
+    "perInstanceMs": 17.078,
+    "note": "耗时只反映本进程操作开销；全局做法省的是键维护，代价是隔离性为 0。"
+  },
+  "replay": {
+    "traceStable": true,
+    "withReconcile": {
+      "remaining": 0,
+      "done": true
+    },
+    "localOnly": {
+      "remaining": 28000,
+      "done": false
+    },
+    "serverAuthoritativeRemaining": 0,
+    "reconcileWipesDrift": true,
+    "trace": [
+      "0:60000",
+      "1000:59000",
+      "2000:58000",
+      "3000:58000P",
+      "4000:58000",
+      "34000:28000",
+      "34000:0D"
+    ]
+  },
+  "ok": true
+}
